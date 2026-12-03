@@ -1,0 +1,40 @@
+/* Near extremality (extreme.js): the throat on the left, one panel at a time on the right. */
+#ex-ext, #ex-throat { --ex-w: #3A6EA5; --ex-q: #9B6BBE; }
+:root[data-theme="dark"] #ex-ext, :root[data-theme="dark"] #ex-throat { --ex-w: #8CA3D0; --ex-q: #C49BD6; }
+
+.ex-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.ex-wall { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.ex-wave { fill: none; stroke: var(--ex-w); stroke-width: 5; stroke-linecap: round; }
+.ex-ring { fill: none; stroke: var(--muted); stroke-width: 1.5; opacity: 0.55; }
+.ex-hz { fill: color-mix(in srgb, var(--accent) 18%, transparent); stroke: var(--accent); stroke-width: 3.5; }
+.ex-br { fill: none; stroke: var(--muted); stroke-width: 2; }
+.ex-lab { font: italic 28px ETbb, Georgia, serif; fill: var(--muted); }
+.ex-lab.ex-acc { fill: var(--accent); font-style: normal; }
+.ex-fuzz { fill: var(--ex-q); }
+.ex-matter { fill: color-mix(in srgb, var(--muted) 35%, transparent); stroke: var(--muted); stroke-width: 2.5; }
+
+/* ex-ext: the frequency under the throat, and three views on the right */
+.ex-supp { fill: var(--ex-w); stroke: none; }
+.ex-freq { position: absolute; left: 40px; top: 870px; width: 900px; text-align: center; font-size: 29px; white-space: nowrap; }
+.ex-zcite { position: absolute; left: 60px; top: 935px; width: 860px; text-align: center; font-size: 21px; }
+.ex-hub { position: absolute; left: 1375px; top: 555px; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+          background: var(--accent); opacity: 0; transition: opacity 0.6s; }
+.ex-b { position: absolute; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; box-sizing: border-box;
+        border: 2.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 44px; text-align: center;
+        opacity: 0; transform: scale(0.85); transition: opacity 0.6s, transform 0.6s; }
+.ex-bt { font-size: 32px; line-height: 1.25; }
+.ex-b3 .ex-bt { font-size: 28px; }
+.ex-b .cite { display: block; margin-top: 14px; font-size: 20px; }
+.ex-b1 { left: 1375px; top: 345px; } .ex-b2 { left: 1165px; top: 715px; } .ex-b3 { left: 1600px; top: 715px; }
+#ex-ext.ex-on1 .ex-hub, #ex-ext.ex-on1 .ex-b1, #ex-ext.ex-on2 .ex-b2, #ex-ext.ex-on3 .ex-b3 { opacity: 1; transform: none; }
+
+/* the two throats' captions */
+.ex-col { position: absolute; top: 715px; width: 460px; text-align: center; }
+.ex-c1 { left: 50px; } .ex-c2 { left: 470px; }
+.ex-col .ex-line { font-size: 28px; }
+.ex-h { font-size: 30px; font-variant: small-caps; letter-spacing: 0.04em; margin-bottom: 4px; }
+.ex-col .cite { display: block; margin-top: 8px; font-size: 18px; white-space: nowrap; }
+.ex-spoke { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 6; opacity: 0; transition: opacity 0.6s; }
+#ex-ext.ex-on1 .ex-s1, #ex-ext.ex-on2 .ex-s2, #ex-ext.ex-on3 .ex-s3 { opacity: 0.7; }
+.ex-drop { fill: var(--muted); }

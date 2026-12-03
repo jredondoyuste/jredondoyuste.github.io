@@ -1,0 +1,109 @@
+/* Layouts for the drafted outline slides: the three problems, the
+   state-of-the-art columns, the scattering hub and the lists of open
+   questions. Slide-specific animations get their own files later. */
+
+/* the perturbative expansion, under the title of #plan */
+.ol-eq {
+  margin: 40px 0 70px;
+  font-size: 44px;
+  text-align: center;
+}
+
+/* three problems side by side */
+.ol-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 70px;
+}
+
+.ol-three > div {
+  padding-top: 24px;
+  border-top: 2px solid var(--hair);
+}
+
+.ol-n { font-size: 34px; color: var(--accent); }
+.ol-h { font-size: 52px; line-height: 1.1; margin-bottom: 14px; }
+.ol-k { font-size: 34px; color: var(--muted); margin-bottom: 26px; }
+
+/* how solved a problem is */
+.ol-tag {
+  display: inline-block;
+  padding: 2px 16px 6px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  font-size: 28px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+.ol-solved   { color: var(--muted); }
+.ol-early    { color: var(--ink); }
+.ol-frontier { color: var(--accent); }
+
+.ol-three-close { margin-top: 30px; }
+.ol-three-close ul { margin-top: 26px; font-size: 36px; }
+
+/* four columns of the state of the art */
+.ol-four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 50px;
+  margin-top: 40px;
+}
+.ol-four > div { padding-top: 20px; border-top: 2px solid var(--hair); }
+.ol-four .ol-h { font-size: 42px; }
+.ol-four ul { font-size: 32px; }
+
+.ongoing-inline {
+  margin-top: 16px;
+  font-size: 26px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+/* open questions: one per line, large */
+.ol-list { margin-top: 40px; font-size: 46px; }
+.ol-list li { margin-bottom: 0.7em; }
+
+/* the hub: a core and spokes placed on an ellipse by --x, --y */
+.ol-hub {
+  position: relative;
+  height: 640px;
+}
+.ol-core, .ol-spoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.ol-core {
+  padding: 30px 40px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  font-size: 46px;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.ol-spoke {
+  left: calc(50% + var(--x) * 600px);
+  top: calc(50% + var(--y) * 260px);
+  width: 460px;
+  font-size: 32px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.ol-spoke b { font-weight: 400; font-size: 40px; color: var(--ink); }
+
+/* drafting notes sit clear of the content above them */
+.slide .todo { margin-top: 50px; }
+
+/* two columns leave room for a drafting note below them */
+.slide .cols { height: 640px; }
+
+/* what each problem is about, in a line, under its name */
+.pg-sub {
+  font-size: 34px;
+  font-style: italic;
+  color: var(--muted);
+}

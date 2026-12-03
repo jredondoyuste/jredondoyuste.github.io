@@ -1,0 +1,43 @@
+/* Beyond second order (orders.js): the frequency plane left, the results right. */
+
+#mc-orders { --or-2: #3A6EA5; --or-3: #1E7B3C; --or-4: #6A3590; --or-5: #9B6BBE; --or-6: #C7A6DD; }
+:root[data-theme="dark"] #mc-orders { --or-2: #8CA3D0; --or-3: #7FBF8A; --or-4: #D2B3EA; --or-5: #A989C4; --or-6: #7E6596; }
+
+.or-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.or-box { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.or-tk { stroke: var(--ink); stroke-width: 2; }
+.or-num { fill: var(--ink); font: 26px ETbb, Georgia, serif; font-variant-numeric: lining-nums; text-anchor: middle; }
+.or-end { text-anchor: end; }
+.or-lab { fill: var(--ink); font: italic 32px ETbb, Georgia, serif; text-anchor: middle; }
+
+.or-lin circle { fill: var(--bg); stroke: var(--ink); stroke-width: 2.5; }
+.or-mlab { fill: var(--muted); font: 24px ETbb, Georgia, serif; text-anchor: middle; }
+.or-220 { fill: var(--accent); }
+.or-ray { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 8 8; opacity: 0; transition: opacity 0.6s; }
+#mc-orders.or-on1 .or-ray { opacity: 0.8; }
+
+.or-tone { opacity: 0; transition: opacity 0.6s; }
+.or-tone circle { stroke: none; }
+.or-tlab { font: italic 26px ETbb, Georgia, serif; }
+.or-n2 circle, .or-n2 text { fill: var(--or-2); }
+.or-n2 path { fill: var(--or-2); } .or-n3 path { fill: var(--or-3); } .or-n4 path { fill: var(--or-4); }
+.or-n5 circle, .or-n5 path { fill: var(--or-5); }
+.or-n6 circle, .or-n6 path { fill: var(--or-6); }
+.or-lin.or-ot circle { stroke: var(--muted); stroke-width: 2; }
+.or-n3 circle, .or-n3 text { fill: var(--or-3); }
+.or-n4 circle, .or-n4 text { fill: var(--or-4); }
+#mc-orders.or-on1 .or-n2, #mc-orders.or-on2 .or-n3, #mc-orders.or-on3 .or-n4 { opacity: 1; }
+#mc-orders.or-on4 .or-n5, #mc-orders.or-on4 .or-n6 { opacity: 1; }
+
+/* the results, one line per order */
+.or-side { position: absolute; left: 1250px; top: 190px; width: 610px; }
+.or-eq { font-size: 40px; margin-bottom: 24px; }
+.or-c { margin-bottom: 16px; padding-left: 18px; border-left: 4px solid var(--c); opacity: 0; transform: translateY(10px); transition: opacity 0.6s, transform 0.6s; }
+.or-c2 { --c: var(--or-2); } .or-c3 { --c: var(--or-3); } .or-c4 { --c: var(--or-4); }
+#mc-orders.or-on1 .or-c2, #mc-orders.or-on2 .or-c3, #mc-orders.or-on2 .or-fig, #mc-orders.or-on3 .or-c4 { opacity: 1; transform: none; }
+.or-h { font-size: 32px; color: var(--c); }
+.or-r { font-size: 21px; color: var(--muted); }
+.or-aside { font-size: 21px; color: var(--muted); font-style: italic; }
+#mc-orders figure.or-fig { margin: 0 0 12px; width: 480px; opacity: 0; transition: opacity 0.6s; }
+#mc-orders .or-fig img { width: 100%; padding: 10px; }
+#mc-orders .or-fig .cite { font-size: 19px; margin-top: 4px; }

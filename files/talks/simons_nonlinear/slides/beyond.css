@@ -1,0 +1,49 @@
+/* Beyond vacuum GR (beyond.js): the plot left, the theories right. */
+
+#mc-beyond { --bv-kn: #1F4E99; --bv-sgb: #7A5BA6; --bv-dcs: #C8642A; }
+:root[data-theme="dark"] #mc-beyond { --bv-kn: #8CA3D0; --bv-sgb: #B49AD6; --bv-dcs: #E8A25E; }
+
+.bv-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.bv-box { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.bv-tk { stroke: var(--ink); stroke-width: 2; }
+.bv-num { fill: var(--ink); font: 26px ETbb, Georgia, serif; font-variant-numeric: lining-nums; text-anchor: middle; }
+.bv-end { text-anchor: end; }
+.bv-lab { fill: var(--ink); font: italic 32px ETbb, Georgia, serif; text-anchor: middle; }
+
+.bv-kmy circle { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.bv-live { fill: none; stroke: var(--bv-kn); stroke-width: 4.5; stroke-linecap: round; transition: opacity 0.4s; }
+.bv-livedot { fill: var(--bv-kn); transition: opacity 0.4s; }
+.bv-ghost { fill: none; stroke: var(--bv-kn); stroke-width: 2; stroke-dasharray: 10 8; opacity: 0; transition: opacity 0.5s; }
+.bv-ghosts .bv-ghost { opacity: 0; }
+.bv-qlab { fill: var(--bv-kn); font: 22px ETbb, Georgia, serif; text-anchor: end; opacity: 0; transition: opacity 0.5s; }
+
+.bv-side { position: absolute; left: 1330px; top: 220px; width: 520px; font-size: 36px; }
+.bv-p { margin-bottom: 54px; opacity: 0; transform: translateY(10px); transition: opacity 0.6s, transform 0.6s; }
+.bv-p.bv-p0, #mc-beyond.bv-on1 .bv-p1, #mc-beyond.bv-on2 .bv-p2 { opacity: 1; transform: none; }
+.bv-k { display: block; font-size: 26px; color: var(--muted); margin-top: 8px; }
+.bv-key { display: inline-block; width: 46px; vertical-align: middle; margin-right: 12px; }
+.bv-key circle { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.bv-key line { stroke: var(--bv-kn); stroke-width: 4.5; stroke-linecap: round; }
+.bv-kn { color: var(--bv-kn); }
+.bv-q { font-variant-numeric: lining-nums tabular-nums; display: inline-block; min-width: 70px; }
+.bv-soon { color: var(--muted); font-style: italic; }
+.bv-cite { position: absolute; left: 260px; top: 960px; font-size: 22px; }
+
+.ld-steps { display: none; }
+.bv-qrow { display: block; font-size: 32px; margin-top: 6px; }
+#mc-beyond .bv-cite { top: 925px; }
+
+/* presses 2 and 3: sGB, then dCS; the earlier sweeps dim */
+.bv-kngrp, .bv-thgrp { transition: opacity 0.6s; }
+#mc-beyond.bv-on2 .bv-kngrp { opacity: 0.25; }
+#mc-beyond.bv-on3 .bv-thgrp.bv-sgb { opacity: 0.3; }
+.bv-thgrp.bv-sgb { --bv-c: var(--bv-sgb); } .bv-thgrp.bv-dcs { --bv-c: var(--bv-dcs); }
+.bv-zlive { stroke: var(--bv-c); }
+.bv-zdot { fill: var(--bv-c); }
+.bv-zg { stroke: var(--bv-c); }
+.bv-zlab { fill: var(--bv-c); }
+.bv-side .bv-sgb { color: var(--bv-sgb); } .bv-side .bv-dcs { color: var(--bv-dcs); }
+.bv-p.bv-p3 { opacity: 0; transform: translateY(10px); }
+#mc-beyond.bv-on3 .bv-p3 { opacity: 1; transform: none; }
+.bv-z { font-variant-numeric: lining-nums tabular-nums; display: inline-block; min-width: 90px; }
+.bv-side .bv-p { margin-bottom: 40px; }

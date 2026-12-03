@@ -1,0 +1,56 @@
+/* The nonlinear graviton: two dishes, one canvas (graviton.js draws). */
+
+#graviton {
+  --gr-photon: #3A6EA5;     /* the photons, in a lifted Mary's blue */
+  --gr-hole: #120D0A;       /* the inside of the horizon */
+}
+:root[data-theme="dark"] #graviton {
+  --gr-photon: #8FB4DC;
+  --gr-hole: #0B0807;
+}
+
+#graviton .gr-cv {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* what is in each dish, one word, above it */
+#graviton .gr-label {
+  position: absolute;
+  top: 98px;
+  width: 700px;
+  margin-left: -350px;
+  text-align: center;
+  font-size: 40px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+#graviton .gr-l { left: 520px; }
+#graviton .gr-r { left: 1400px; }
+#graviton .gr-label i {
+  font-style: normal;
+  color: var(--gr-photon);
+}
+#graviton .gr-r i { color: var(--accent); }
+
+/* the field equations, under the dishes (press 2) */
+#graviton .gr-eq {
+  position: absolute;
+  top: 888px;
+  width: 700px;
+  margin-left: -350px;
+  text-align: center;
+  font-size: 40px;
+}
+#graviton .gr-eq .muted { font-size: 30px; margin-left: 18px; }
+
+#graviton .gr-cite {
+  position: absolute;
+  top: 34px;
+  right: 140px;
+  margin: 0;
+  font-size: 24px;
+}

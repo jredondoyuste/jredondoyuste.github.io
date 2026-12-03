@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Black Hole Nonlinearities from Perturbation Theory — Jaime Redondo-Yuste</title>
+    <meta name="description" content="Slides: Black Hole Nonlinearities from Perturbation Theory. Simons Collaboration on Black Holes and Strong Gravity, Spacetime working group, 4 December 2026.">
+    <link rel="icon" href="/files/favicon.png">
+    <link rel="preload" href="/files/fonts/ETbb-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="deck.css?v=202612020500">
+    <link rel="stylesheet" href="slides/title.css?v=202612020400">
+    <link rel="stylesheet" href="slides/graviton.css?v=202612010100">
+    <link rel="stylesheet" href="slides/outlook.css?v=202612032000">
+    <link rel="stylesheet" href="slides/plan.css?v=202612030900">
+    <link rel="stylesheet" href="slides/nlwave.css?v=202612011510">
+    <link rel="stylesheet" href="slides/qhist.css?v=202612011500">
+    <link rel="stylesheet" href="slides/beyond.css?v=202612032210">
+    <link rel="stylesheet" href="slides/orders.css?v=202612020200">
+    <link rel="stylesheet" href="slides/open.css?v=202612030100">
+    <link rel="stylesheet" href="slides/scmotiv.css?v=202612021830">
+    <link rel="stylesheet" href="slides/scopen.css?v=202612030100">
+    <link rel="stylesheet" href="slides/scatter.css?v=202612021900">
+    <link rel="stylesheet" href="slides/extreme.css?v=202612030210">
+    <link rel="stylesheet" href="slides/ultra.css?v=202612031400">
+    <link rel="stylesheet" href="slides/outline.css?v=202612010500">
+    <script src="/js/theme.js"></script>
+    <script>
+        // The deck opens light, whatever the site was last set to: projectors
+        // wash out a dark slide. The [dark] button remembers its own choice,
+        // under its own key, so it never changes the site's.
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('jry-deck-theme'); } catch (e) {}
+            document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        })();
+    </script>
+    <script src="/js/starfield.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+    <script src="deck.js?v=202612020500" defer></script>
+    <script src="slides/title.js?v=202612010100" defer></script>
+    <script src="slides/timelines.js?v=202612021930" defer></script>
+    <script src="slides/plan.js?v=202612031500" defer></script>
+    <script src="slides/nlwave.js?v=202612011500" defer></script>
+    <script src="slides/qhist.js?v=202612011300" defer></script>
+    <script src="slides/beyond.js?v=202612032210" defer></script>
+    <script src="slides/orders.js?v=202612020200" defer></script>
+    <script src="slides/open.js?v=202612030020" defer></script>
+    <script src="slides/scmotiv.js?v=202612021400" defer></script>
+    <script src="slides/scopen.js?v=202612022210" defer></script>
+    <script src="slides/scatter.js?v=202612021800" defer></script>
+    <script src="slides/extreme.js?v=202612030200" defer></script>
+    <script src="slides/ultra.js?v=202612031400" defer></script>
+    <script src="slides/graviton.js?v=202612010303" defer></script>
+</head>
+
+<!--
+    HOW THIS FILE WORKS: same deck format as bhs_future (see the comment at
+    the top of that file for the building blocks).
+
+    Timing: 20' talk, Simons Collaboration working group, 4 Dec 2026, just
+    before Hengrui Zhu (high-energy collisions with Frans).
+
+    Outline (draft, 1 Dec): three problems, each ending on its open
+    questions. ~2' intro, ~6' mode coupling, ~7' scattering, ~4' extreme
+    regimes, ~1' outlook. The .todo notes say where each figure comes from;
+    several animations can be lifted from bhs_future (nlwave, qhist,
+    scatter, kn).
+-->
+
+<body class="is-deck">
+<div class="deck">
+
+<div class="part" data-name="Introduction">
+
+    <!-- moves: slides/title.js -->
+    <section class="slide slide-title" id="title">
+        <div>
+            <div class="title-talk t-in" style="--d: 0.1s">Black Hole<br>Nonlinearities</div>
+            <div class="title-sub t-in" style="--d: 0.4s">from perturbation theory</div>
+            <!-- the ringdown and its quadratic echo; click to ring it again -->
+            <svg class="title-ring" viewBox="0 0 560 64" aria-hidden="true"><path class="lin"/><path class="quad"/></svg>
+            <div class="title-speaker t-in" style="--d: 1.2s">Jaime Redondo-Yuste</div>
+            <div class="title-affil t-in" style="--d: 1.4s">Princeton University</div>
+            <div class="title-event t-in" style="--d: 1.7s">Spacetime working group &nbsp;·&nbsp; 4 December 2026</div>
+            <img class="title-logo logo-light t-in" style="--d: 2.0s" src="figures/lftp-logo.png" alt="Princeton University, Leinweber Forum for Theoretical Physics">
+            <img class="title-logo logo-dark t-in" style="--d: 2.0s" src="figures/lftp-logo-dark.png" alt="Princeton University, Leinweber Forum for Theoretical Physics">
+            <!-- the collaboration's emblem (simonscbhsg.com), used as a mask so it takes the ink of either theme -->
+            <div class="title-collab t-in" style="--d: 2.2s">
+                <span class="collab-emblem" role="img" aria-label="Simons Collaboration on Black Holes and Strong Gravity"></span>
+                <span class="collab-name">Simons Collaboration on<br>Black Holes and Strong Gravity</span>
+            </div>
+        </div>
+        <figure class="print title-art">
+            <img src="figures/painting.jpg" alt="Leonardo da Vinci, A Deluge (c.1517–18): a storm of water and cloud curling into vortices over a drowned town">
+            <span class="cite"><a href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912378,_A_deluge_c.1517-18.jpg" target="_blank">Leonardo da Vinci, A Deluge, c.1517–18</a> &nbsp;·&nbsp; Royal Collection, RCIN 912378</span>
+        </figure>
+    </section>
+
+    <!-- moves: slides/graviton.js. Same initial data in both dishes:
+         photons pass through each other (linear); gravitons bend towards each
+         other, dimple the grid, close the hoop C <= 4 pi M and form a black
+         hole, which rings down. → starts both together; → the field
+         equations. Click the right dish to run it again. -->
+    <section class="slide" id="graviton">
+        <canvas class="gr-cv"></canvas>
+        <div class="gr-label gr-l">many <i>photons</i></div>
+        <div class="gr-label gr-r">many <i>gravitons</i></div>
+        <span data-step="1"></span>
+        <div class="gr-eq gr-l" data-step="2">$\nabla_a F^{ab} = 0$<span class="muted">linear</span></div>
+        <div class="gr-eq gr-r" data-step="2">$G_{ab}[g] = 0$<span class="muted">nonlinear</span></div>
+        <span class="cite gr-cite"><a href="https://doi.org/10.1007/BF00762011" target="_blank">Penrose (1976)</a></span>
+    </section>
+
+    <!-- moves: slides/plan.js (pictograms) and the timelines under them.
+         One problem per press: its pictogram, its name, and one dot per paper
+         on a shared time axis (1970 at the top), papers of the same year side
+         by side. Data: slides/timelines.js (checked on INSPIRE, 1 Dec 2026).
+         Pictograms: a ringing hole driving a higher ring; two waves in, a wave
+         at the sum frequency out; an ultrarelativistic head-on collision.
+         Accent = first order, --accent-2 = second order. -->
+    <section class="slide" id="plan">
+        <h1 class="title">Three problems</h1>
+        <svg class="tl-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+            <g class="tl-axis"></g>
+            <g class="tl-col" data-col="coupling" data-step="1"></g>
+            <g class="tl-col" data-col="scatter" data-step="2"></g>
+            <g class="tl-col" data-col="extreme" data-step="3"></g>
+        </svg>
+        <div class="ol-three pg-three">
+            <div data-step="1" data-col="coupling">
+                <svg class="pg pg-coupling" viewBox="0 0 400 300" aria-hidden="true"></svg>
+                <div class="ol-h"><span class="ol-n">i.</span> Mode coupling</div></div>
+            <div data-step="2" data-col="scatter">
+                <svg class="pg pg-scatter" viewBox="0 0 400 300" aria-hidden="true"></svg>
+                <div class="ol-h"><span class="ol-n">ii.</span> Scattering</div></div>
+            <div data-step="3" data-col="extreme">
+                <svg class="pg pg-extreme" viewBox="0 0 400 300" aria-hidden="true"></svg>
+                <div class="ol-h"><span class="ol-n">iii.</span> Extreme regimes</div></div>
+        </div>
+        <div class="tl-tip"></div>
+        <div class="tl-key"><span><i class="k-me"></i>JRY+</span><span><i class="k-sc"></i>$\supset$ SimonsC</span><span><i class="k-ot"></i>others</span></div>
+    </section>
+
+</div>
+
+<!-- ===== i. mode coupling ============================================ -->
+
+<div class="part" data-name="Mode coupling">
+
+    <section class="slide slide-section">
+        <div class="section-num">i.</div>
+        <div class="section-name">Mode coupling</div>
+    </section>
+
+    <!-- moves: slides/nlwave.js. The 22 rings around the black hole (red);
+         → the second-order equation, and its source glows near the hole;
+         → the 44 it drives leaves at twice the frequency (blue);
+         → its amplitude, R highlighted; → R in general -->
+    <section class="slide" id="nl-wave">
+        <h1 class="title">Gravity is nonlinear</h1>
+        <canvas class="nw-field"></canvas>
+        <svg class="nw-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="nw-side">
+            <div class="nw-eq">$g = g^{\rm Kerr} + \epsilon\,$<span class="nw-h1">$h^{(1)}$</span>$ + \epsilon^2\,$<span class="nw-h2">$h^{(2)}$</span>$ + \dots$</div>
+            <div class="nw-row nw-s0">$\mathcal{T}\big[$<span class="nw-h1">$h^{(1)}$</span>$\big] = 0$</div>
+            <div class="nw-row nw-s1">$\mathcal{T}\big[$<span class="nw-h2">$h^{(2)}$</span>$\big] = \mathcal{S}\big[$<span class="nw-h1">$h^{(1)}, h^{(1)}$</span>$\big]$</div>
+            <div class="nw-row nw-s3"><span class="nw-h2">$A_{44}$</span>$\; = \;$<span class="nw-R">$\mathcal{R}$</span>$\,\big($<span class="nw-h1">$A_{22}$</span>$\big)^2$</div>
+            <div class="nw-row nw-s4"><span class="nw-R">$\mathcal{R}^{\,\ell'\!,\,\sigma'}_{\,\ell_1 m_1 n_1 \sigma_1 ;\; \ell_2 m_2 n_2 \sigma_2}\big(a/M\big)$</span></div>
+        </div>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4"></span></div>
+    </section>
+
+    <!-- moves: slides/qhist.js
+         |R| for 220x220 -> 44 against spin, one paper per press, in order -->
+    <section class="slide" id="qhist">
+        <h1 class="title">QQNM ratio</h1>
+        <svg class="qh-plot" viewBox="0 0 1920 1080" aria-hidden="true">
+            <defs><clipPath id="qh-clip"><rect x="230" y="190" width="1000" height="660"/></clipPath></defs>
+            <g class="qh-axes"></g>
+            <g clip-path="url(#qh-clip)">
+            <g class="qh-ds qh-d0" data-ds="0" data-step="1"></g>
+            <g class="qh-ds qh-d1" data-ds="1" data-step="2"></g>
+            <g class="qh-ds qh-d2" data-ds="2" data-step="3"></g>
+            <g class="qh-ds qh-d3" data-ds="3" data-step="4"></g>
+            <g class="qh-ds qh-d4" data-ds="4,5,6" data-step="5"></g>
+            <g class="qh-ds qh-d8" data-ds="8" data-step="6"></g>
+            <g class="qh-ds qh-d9" data-ds="9" data-step="7"></g>
+            </g>
+        </svg>
+        <div class="qh-key">
+            <div data-step="1"><i class="qh-d0"></i>Mitman+ 2022 <span class="arx">2208.07380</span></div>
+            <div data-step="2"><i class="qh-d1"></i>Cheung+ 2022 <span class="arx">2208.07374</span></div>
+            <div data-step="3"><i class="qh-d2"></i>Redondo-Yuste+ 2023 <span class="arx">2308.14796</span></div>
+            <div data-step="4"><i class="qh-d3"></i>Cheung+ 2023 <span class="arx">2310.04489</span></div>
+            <div data-step="5"><i class="qh-d4"></i>Zhu+ 2024 <span class="arx">2401.00805</span></div>
+            <div data-step="6"><i class="qh-d8"></i>Bucciotti+ 2024 <span class="arx">2405.06012</span></div>
+            <div data-step="7"><i class="qh-d9"></i>Khera, Ma &amp; Yang 2024 <span class="arx">2410.14529</span></div>
+        </div>
+        <span class="cite qh-cite">compiled as in Berti, Cardoso, Carullo+ (2505.23895)</span>
+    </section>
+
+    <!-- moves: slides/beyond.js. |R| against a/M: Kerr (KMY); → the charge
+         sweeps 0 -> 0.8, leaving the computed curves behind; → the sGB
+         coupling sweeps 0 -> 0.008 (the edge of first order); → the same for dCS (M. Cheung's data,
+         figures/beyond-gr.json) -->
+    <section class="slide" id="mc-beyond">
+        <h1 class="title">Beyond vacuum GR</h1>
+        <svg class="bv-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="bv-side">
+            <div class="bv-p bv-p0"><svg class="bv-key" viewBox="0 0 46 20"><circle cx="23" cy="10" r="7"/></svg>Kerr
+                <span class="bv-k">Khera, Ma &amp; Yang (2410.14529)</span></div>
+            <div class="bv-p bv-p1"><svg class="bv-key" viewBox="0 0 46 20"><line x1="4" x2="42" y1="10" y2="10"/></svg><span class="bv-kn">Kerr–Newman</span> <span class="bv-qrow bv-kn"><i>Q</i>/<i>M</i> = <span class="bv-q">0.00</span></span>
+                <span class="bv-k">JRY + D. Pereñiguez (in prep.)</span></div>
+            <div class="bv-p bv-p2"><svg class="bv-key bv-sgb" viewBox="0 0 46 20"><line x1="4" x2="42" y1="10" y2="10" style="stroke: var(--bv-sgb)"/></svg><span class="bv-sgb">sGB</span> <span class="bv-qrow bv-sgb">$\zeta$ = <span class="bv-z">0.000</span></span>
+                <span class="bv-k">M. Cheung (in prep.)</span></div>
+            <div class="bv-p bv-p3"><svg class="bv-key" viewBox="0 0 46 20"><line x1="4" x2="42" y1="10" y2="10" style="stroke: var(--bv-dcs)"/></svg><span class="bv-dcs">dCS</span> <span class="bv-qrow bv-dcs">$\zeta$ = <span class="bv-z">0.000</span></span>
+                <span class="bv-k">M. Cheung (in prep.)</span></div>
+        </div>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
+        
+    </section>
+
+    <!-- moves: slides/orders.js. The frequency plane of a Schwarzschild hole:
+         linear modes and overtones; → 2nd, → 3rd, → 4th order tones; → any order -->
+    <section class="slide" id="mc-orders">
+        <h1 class="title">Beyond second order</h1>
+        <svg class="or-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="or-side">
+            <div class="or-eq">$A^{(n)} = \mathcal{R}^{(n)}\,\big(A_{220}\big)^n$</div>
+            <div class="or-c or-c2"><div class="or-h">2nd order</div></div>
+            <div class="or-c or-c3"><div class="or-h">3rd order, Kerr <span class="or-r">Khera &amp; Yang (2610.20547)</span></div>
+                <div class="or-aside">large $D$, analytic: Emparan, Green-Salinas, Pereñiguez &amp; JRY (2606.23804)</div></div>
+            <figure class="print or-fig">
+                <img src="figures/ky-overtone-amplitudes.png" alt="Fitted amplitudes of the 221 and 222 overtones against fit start time, with and without the cubic tones: including them shifts the fitted overtone amplitudes">
+                <span class="cite">overtone amplitudes shift once cubic tones are fitted · Khera &amp; Yang (2610.20547)</span>
+            </figure>
+            <div class="or-c or-c4"><div class="or-h">Any order <span class="or-r"><a class="arx-link" href="https://arxiv.org/abs/2610.27048" target="_blank">Chen &amp; Xie</a></span></div></div>
+        </div>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4"></span></div>
+    </section>
+
+    <!-- moves: slides/open.js. The three questions stay on the left; each one
+         is followed by its expansion on the right:
+         Q1 → the light ring: linear 22 and quadratic 44, same pattern speed;
+         Q2 → a toy ringdown fitted with more and more modes (figures/open-q.json);
+         Q3 → the 220 x 220 coupling left free: expected posteriors against GR;
+         Q4 → near-extremal ladders: ZDMs collapse, 2ω₂₂₀ sits between (4,4) rungs -->
+    <section class="slide" id="mc-open">
+        <h1 class="title">Open questions</h1>
+        <ol class="oq-list">
+            <li class="oq-q oq-q1">Why are the couplings what they are?</li>
+            <li class="oq-q oq-q2">Nonlinear modes in ringdown data analysis?</li>
+            <li class="oq-q oq-q3">QQNM ratio as a test of GR?</li>
+            <li class="oq-q oq-q4">QQNM ratio near extremality?</li>
+        </ol>
+
+        <div class="oq-x oq-x1">
+            <canvas class="oq-lr oq-lr1"></canvas><canvas class="oq-lr oq-lr2"></canvas>
+            <svg class="oq-svg1" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <div class="oq-eqs">
+                <div class="oq-eq oq-e1">$\omega_{\ell m n} \simeq m\,\Omega_c - i\big(n + \tfrac12\big)\lambda$</div>
+                <div class="oq-eq oq-e2">$\omega' \simeq (m_1 + m_2)\,\Omega_c - i\,\lambda, \qquad$<span class="oq-R">$\mathcal{R} = \,?$</span></div>
+            </div>
+            <span class="cite oq-cite">Perrone+ (2308.15886) · Kehagias, Perrone &amp; Riotto (2503.09350, 2507.01919) · Fransen, Pereñiguez &amp; JRY (2509.03598)</span>
+        </div>
+
+        <div class="oq-x oq-x2">
+            <svg class="oq-svg2" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <span class="cite oq-cite">Wang, Ma+ (2601.05734)</span>
+        </div>
+
+        <div class="oq-x oq-x3">
+            <svg class="oq-svg3" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <div class="oq-free">$A_{220\times220} = \mathcal{R}\,A_{220}^2$, &nbsp;$\mathcal{R}$ free</div>
+            <span class="cite oq-cite">Yang, Shi &amp; Hu (2609.28953)</span>
+        </div>
+
+        <div class="oq-x oq-x4">
+            <svg class="oq-svg4" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <div class="oq-eqs oq-eqs4">
+                <div class="oq-eq">$\omega_{\ell m n} \simeq m\,\Omega_H - i\kappa\big(n + \tfrac12\big)$</div>
+                <div class="oq-eq">$2\,\omega_{220} \simeq 4\,\Omega_H - i\kappa$: between two $(4,4)$ modes, $\;$<span class="oq-R">$\mathcal{R} = \,?$</span></div>
+            </div>
+            <span class="cite oq-cite">Hod (0811.3806) · Yang+ (1212.3271)</span>
+        </div>
+
+        <div class="oq-x oq-x5">
+            <svg class="oq-svg5" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <div class="oq-kn1">Kerr–Newman, $(2,2,\mathrm{G})\times(2,2,\mathrm{G}) \to (4,4)$</div>
+            <span class="cite oq-cite">work in progress</span>
+        </div>
+
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4"></span><span data-step="5"></span><span data-step="6"></span><span data-step="7"></span><span data-step="8"></span></div>
+    </section>
+
+</div>
+
+<!-- ===== ii. scattering ============================================== -->
+
+<div class="part" data-name="Scattering">
+
+    <section class="slide slide-section">
+        <div class="section-num">ii.</div>
+        <div class="section-name">Scattering</div>
+    </section>
+
+    <!-- moves: slides/scmotiv.js. A monochromatic l = 2, m = 0 wave at omega (blue)
+         onto a Schwarzschild hole; the quadratic response at 2 omega (red),
+         l' = 2 and 4 with the true Q(omega, omega) (figures/sc-motiv.json), while
+         omega sweeps: the shape of the response changes. Right: the history,
+         one figure per press. The response amplitudes are ours (not shown
+         as such on the slide) -->
+    <section class="slide" id="sc-motiv">
+        <h1 class="title">Waves by Waves</h1>
+        <canvas class="sv-cv"></canvas>
+        <svg class="sv-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="sv-key">
+            <div class="sv-in">in: $\omega$, $\ell = 2$</div>
+            <div class="sv-out">out: $2\omega$, $\ell' = 2, 4$</div>
+            <div class="sv-w">$M\omega =$ <span class="sv-wv">0.30</span></div>
+        </div>
+        <div class="sv-hist">
+            <div class="sv-tl">
+                <span class="sv-y sv-y1">1992</span><span class="sv-y sv-y2">2003</span><span class="sv-y sv-y3">2025</span>
+            </div>
+            <figure class="print sv-f sv-f1">
+                <img src="figures/hist-abrahams.png?v=2" alt="The l = 2 and l = 4 waveforms for a strong Brill wave (solid) and a weak one (dashed): the strong one rings at a longer wavelength">
+                <figcaption>strong (solid) vs weak (dashed) wave: the hole grows, the ringing slows</figcaption>
+                <span class="cite"><a href="https://doi.org/10.1103/PhysRevD.45.3544" target="_blank">Abrahams, Bernstein, Hobill, Seidel &amp; Smarr, PRD 45, 3544 (1992)</a></span>
+            </figure>
+            <figure class="print sv-f sv-f2">
+                <img src="figures/hist-zlochower.png" alt="Fourier transforms of the l = 2, 4, 6 responses of a Schwarzschild hole to an ingoing l = 2 pulse: peaks at multiples of the l = 2 frequency">
+                <figcaption>harmonics: $\ell = 4$ at $2\omega$, $\ell = 6$ at $3\omega$</figcaption>
+                <span class="cite">Zlochower, Gómez, Husa, Lehner &amp; Winicour (gr-qc/0306098)</span>
+            </figure>
+            <figure class="print sv-f sv-f3">
+                <img src="figures/hist-ma-lehner.png" alt="A hole stirred by an l = 2 wave at omega = 0.5: envelopes at 3 omega, 2 omega, omega, and a spectrogram showing emergent excitations cascading to lower frequency">
+                <figcaption>emergent turbulence: an inverse cascade</figcaption>
+                <span class="cite">Ma, Lehner, Yang, Kidder, Pfeiffer &amp; Scheel (2508.13294)</span>
+            </figure>
+        </div>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
+    </section>
+
+    <!-- moves: slides/scatter.js (sc-res). Self-couplings (l,l) x (l,l) -> (2l,2l),
+         l = 2..6, with the time-domain points: resonance (key result);
+         → low frequencies, (M omega')^2, and the 5-point Compton amplitude;
+         → in units of Re omega_{l'0}, with omega' = 2 l Omega_LR marked: the
+         eikonal conjecture -->
+    <section class="slide" id="sc-res">
+        <h1 class="title">Second-order Scattering</h1>
+        <svg class="sr-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="sr-side">
+            <div class="sr-p sr-p0">$(\ell,\ell) \times (\ell,\ell) \to (2\ell, 2\ell)$
+                <div class="sr-k"><span class="sr-fdk"></span>frequency-domain code</div>
+                <div class="sr-k"><span class="sr-td"></span>time-domain code</div>
+                <div class="sr-k"><span class="sr-qk"></span>${\rm Re}\,\omega_{\ell' 0}$</div>
+            </div>
+            <div class="sr-p sr-p3">Low frequencies: $|\mathcal{Q}| \propto (M\omega')^2$
+                <svg class="fd" viewBox="0 0 420 250" aria-hidden="true"></svg>
+                <span class="cite">Bjerrum-Bohr, Chen &amp; Skowronek (2302.00498)</span>
+            </div>
+            <div class="sr-p sr-p2">Eikonal conjecture
+                <div class="sr-eq">$\big|\mathcal{Q}(\omega' = 2\ell\,\Omega_{\rm LR})\big| \xrightarrow{\ \ell \to \infty\ }$ const.</div>
+            </div>
+        </div>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span></div>
+        <span class="cite sr-cite">Bucciotti, JRY, Zhong, Kuntz &amp; Cardoso (2609.20934)</span>
+        <a class="sr-code" href="https://github.com/jredondoyuste/BlackHoleNonlinearities.jl" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>jredondoyuste/BlackHoleNonlinearities.jl</a>
+    </section>
+
+    <!-- moves: slides/scopen.js. Like mc-open: the questions stay on the left, one
+         expansion at a time on the right (press: next question, press: its expansion).
+         i. greybody model (GreyRing mismatches, (4,4) worse than (2,2));
+         ii. Kerr (Keeble+ NR vs semi-analytic; next: mixing into the superradiant band);
+         iii. nonlinear dynamical Love numbers (worldtube vs worldline EFT, > 8PN);
+         iv. third order (Penrose diagram: a finite packet on scri^- keeps the spacetime
+             asymptotically flat; a monochromatic one does not, log(omega L));
+         v. nonlinear spectral stability: perturb V, then the source S -->
+    <section class="slide" id="sc-open">
+        <h1 class="title">Open questions</h1>
+        <ol class="so-list">
+            <li class="so-q so-q1">Graybody model</li>
+            <li class="so-q so-q2">Kerr</li>
+            <li class="so-q so-q3">Nonlinear dynamical Love numbers</li>
+            <li class="so-q so-q4">Third order</li>
+            <li class="so-q so-q5">Nonlinear spectral stability</li>
+        </ol>
+
+        <div class="so-x so-x1">
+            <figure class="print so-fig so-fig1"><img src="figures/oq-greyring.png" alt="Mismatch histograms of the greybody ringdown model over 311 SXS simulations: (2,2) around 1e-6, (3,3) around 5e-5, (4,4) around 2e-3"></figure>
+            <div class="so-note">$(4,4)$ worse than $(2,2)$: nonlinearities?</div>
+            <div class="so-note so-muted">ongoing: Rao; Rosato</div>
+            <span class="cite so-cite">Rosato, Crescimbeni, Yi, Berti &amp; Pani (2604.11895)</span>
+        </div>
+
+        <div class="so-x so-x2">
+            <figure class="print so-fig so-fig2"><img src="figures/oq-keeble.png" alt="Quadratic in-mode coupling |Q| against parent frequency for a = 0, 0.5, 0.95, 0.99: numerical relativity markers on top of semi-analytic second-order Teukolsky curves"></figure>
+            <div class="so-note so-k1">NR (markers) vs semi-analytic (lines)</div>
+            <div class="so-note so-k2">next: mixing into the superradiant band, $\;0 < \omega_1 - \omega_2 < (m_1 - m_2)\,\Omega_H$?</div>
+            <span class="cite so-cite">Keeble, Zhu, Kidder, Pfeiffer &amp; Scheel (2609.25522)</span>
+        </div>
+
+        <div class="so-x so-x3">
+            <svg class="so-svg3" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <div class="so-lab so-l3a">BHPT inside the worldtube</div>
+            <div class="so-lab so-l3b">worldline EFT</div>
+            <div class="so-eq so-eq3">$S \supset \displaystyle\int d\tau\; \lambda_3(\omega)\, E_{ij}E^{jk}E_k{}^{i}$</div>
+            <div class="so-pn so-pn3">enters at <b>&gt; 8PN</b></div>
+            <span class="cite so-cite">Parra-Martinez &amp; Podo (2510.20694) · Ivanov, Li, Parra-Martinez &amp; Zhou (2401.08752, 2602.06951)</span>
+        </div>
+
+        <div class="so-x so-x4">
+            <svg class="so-svg4" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <div class="so-eq so-eq4">The $\omega + \omega - \omega$ mode diverges as $\log \omega L$.</div>
+            <span class="cite so-cite">JRY &amp; Aurrekoetxea (2607.27343)</span>
+        </div>
+
+        <div class="so-x so-x5">
+            <svg class="so-svg5" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+            <div class="so-pn so-pn5">Is $\mathcal{Q}(\omega')$ stable against perturbations of $V$? Of the source?</div>
+            <span class="cite so-cite">Jaramillo+ (2004.06434) · Cheung+ (2111.05415) · Rosato, Destounis &amp; Pani (2406.01692)</span>
+        </div>
+
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4"></span><span data-step="5"></span><span data-step="6"></span><span data-step="7"></span><span data-step="8"></span><span data-step="9"></span></div>
+    </section>
+
+
+</div>
+
+<!-- ===== iii. extreme regimes ======================================== -->
+
+<div class="part" data-name="Extreme regimes">
+
+    <section class="slide slide-section">
+        <div class="section-num">iii.</div>
+        <div class="section-name">Extreme regimes</div>
+    </section>
+
+    <!-- moves: slides/extreme.js. Left: two near-horizon throats with trapped,
+         long-lived modes (blue). An eternal hole: infinitely long, quantum fuzz
+         deep inside (Schwarzian mode). A hole formed in collapse: finite, capped by
+         the collapsing matter, getting longer. Right, one press each: three views
+         of the problem (parametric resonances; strongly nonlinear dynamics; the
+         horizon instability). -->
+    <section class="slide" id="ex-ext">
+        <h1 class="title">Near extremality, $a \to M$</h1>
+        <svg class="ex-svg ex-svg1" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="ex-col ex-c1">
+            <div class="ex-h">Eternal</div>
+            <div class="ex-line">infinite throat: quantum?</div>
+            <span class="cite">Iliesiu &amp; Turiaci (2003.02860) · Kapec+ (2310.00848)</span>
+        </div>
+        <div class="ex-col ex-c2">
+            <div class="ex-h">Formed in collapse</div>
+            <div class="ex-line">finite throat: classical?</div>
+            <span class="cite">Kehle &amp; Unger (2211.15742)</span>
+        </div>
+        <div class="ex-freq">$\omega \simeq m\,\Omega_H - i\kappa\big(n+\tfrac12\big)$: modes live for $t \sim 1/\kappa$</div>
+        <span class="cite ex-zcite">Hod (0811.3806) · Yang+ (1212.3271)</span>
+        <div class="ex-hub"></div>
+        <div class="ex-b ex-b1"><div class="ex-bt">parametric resonances</div><span class="cite">Yang, Zimmerman &amp; Lehner (1402.4859)</span></div>
+        <div class="ex-b ex-b2"><div class="ex-bt">strongly nonlinear dynamics</div><span class="cite">East, Ramazanoğlu &amp; Pretorius (1312.4529)</span></div>
+        <div class="ex-b ex-b3"><div class="ex-bt">transverse derivatives grow along the horizon: horizon not smooth?</div><span class="cite">Aretakis (1110.2007) · Gralla &amp; Salamat (2608.23878)</span></div>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
+    </section>
+
+    <!-- moves: slides/ultra.js. Head-on only. Left, one picture per press, each
+         a calculation: (0) the collision as gamma grows: each hole flattens along
+         its motion and its field gathers into a plane shock (Aichelburg-Sexl);
+         (1) point particle: E << M falls into a hole, linear in E/M, then
+         extrapolated to equal masses; (2) colliding shocks in a boosted frame,
+         one strong, one weak, expanded in weak/strong (D'Eath & Payne).
+         Right: fraction of the energy radiated against gamma; each press adds
+         that calculation's number. NR: Sperhake+ 2008 ZFL fit (solid where they
+         have runs, gamma <= 2.93) and East & Pretorius 2013 fluid stars.
+         To read: Sperhake+ 0806.1738 (4 pages); Berti+ 1003.0812 (ZFL and point
+         particles, also near b_c). -->
+    <section class="slide" id="ex-gamma">
+        <h1 class="title">Head-on collisions, $\gamma \to \infty$</h1>
+        <svg class="ur-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="ur-cap ur-k0">$\gamma \to \infty$: each hole becomes a plane shock wave</div>
+        <div class="ur-cap ur-k1">point particle: linear in $E/M$, then extrapolate to $E \sim M$</div>
+        <div class="ur-cap ur-k2">colliding shocks: expand in weak/strong</div>
+        <span class="cite ur-ck ur-k0">Aichelburg &amp; Sexl (1971)</span>
+        <span class="cite ur-ck ur-k1">Smarr (1977) · Cardoso &amp; Lemos (gr-qc/0202019)</span>
+        <span class="cite ur-ck ur-k2">D'Eath &amp; Payne (1992)</span>
+        <span class="cite ur-cite">NR: Sperhake+ (0806.1738) · East &amp; Pretorius (1210.0443)</span>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span></div>
+    </section>
+
+    <!-- moves: slides/ultra.js. Left: a massless particle near b_c on a
+         Schwarzschild hole (exact null geodesics), b = b_c(1 +- 10^-n): it whirls
+         around the light ring N ~ (1/2 pi) log(1/delta) times. Press 3: two
+         particles on mirror orbits, "?" where their radiation might focus.
+         Right: the head-on plot extended, colour by impact parameter. Head-on
+         (b = 0, Sperhake+ fit); merger threshold (b = b_c) and maximum radiation
+         (b ~ 1.1 b_c), digitized from Zhu, Pretorius & Stone 2604.26253 Fig. 5
+         (values approximate). Press 2: all the kinetic energy, 1 - 1/gamma
+         (Pretorius & Khurana conjecture; Page; self-force: Gundlach+).
+         To read: Zhu, Pretorius & Stone 2604.26253; Page 2209.15014. -->
+    <section class="slide" id="ex-crit">
+        <h1 class="title">Critical impact parameter, $b \to b_c$</h1>
+        <svg class="cr-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="cr-read"><span class="cr-d"></span><span class="cr-n"></span></div>
+        <div class="cr-law">$N \simeq \frac{1}{2\pi}\log\frac{1}{\delta}$ orbits &nbsp;<span class="cite">Pretorius &amp; Khurana (gr-qc/0702084)</span></div>
+        <span class="cite cr-c cr-c1">Sperhake+ (0806.1738, 0907.1252, 1211.6114) · Healy+ (2410.20239) · Zhu, Pretorius &amp; Stone (2604.26253)</span>
+        <span class="cite cr-c cr-c2">all kinetic energy at $b_c$? Pretorius &amp; Khurana · Gundlach+ (1207.5167) · Page (2212.03890)</span>
+        <div class="cr-more">Can the radiation collapse into more black holes? <span class="cite">Page (2209.15014)</span></div>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
+    </section>
+
+
+</div>
+
+<!-- ===== outlook ===================================================== -->
+
+<div class="part" data-name="Outlook">
+
+    <!-- The close: a map of the whole talk. Columns: perturbative order (1st,
+         2nd, 3rd, all orders); rows: frequency, M omega >> 1, ~ 1, -> 0. Each topic is
+         a box: filled, a result; dashed, an open question; half filled, partly open.
+         Citations show on hover. Colour: which part of the talk
+         (mode coupling, scattering, extreme regimes; the pictograms of #plan in
+         the key, drawn by plan.js). Press 1: second order (this talk). Press 2:
+         third order. Press 3: the resummation arrow draws and the all-orders
+         column opens. -->
+    <section class="slide" id="outlook">
+        <h1 class="title">The Nonlinear Landscape</h1>
+        <div class="mp">
+            <div class="mp-ch" style="--c: 1">1st order</div>
+            <div class="mp-ch mp-ch2" style="--c: 2">2nd order</div>
+            <div class="mp-ch" style="--c: 3">3rd order</div>
+            <div class="mp-row" style="--r: 1">$M\omega \gg 1$</div>
+            <div class="mp-row" style="--r: 2">$M\omega \sim 1$</div>
+            <div class="mp-row" style="--r: 3">$M\omega \to 0$</div>
+            <div class="mp-col mp-col1">
+                <div class="mp-t" style="--c: 1; --r: 1">
+                    <span class="mp-b mp-cp" style="--j: 0">eikonal QNMs<span class="mp-pop">Goebel (1972) · Cardoso+ (0812.1806)</span></span>
+                    <span class="mp-b mp-ex" style="--j: 1">colliding shocks: 25%<span class="mp-pop">D'Eath (1978)</span></span>
+                </div>
+                <div class="mp-t" style="--c: 1; --r: 2">
+                    <span class="mp-b mp-cp" style="--j: 0">QNMs<span class="mp-pop">Vishveshwara (1970) · Press (1971)</span></span>
+                    <span class="mp-b mp-sc" style="--j: 1">graybody factors<span class="mp-pop">Vishveshwara (1970) · Page (1976)</span></span>
+                </div>
+                <div class="mp-t" style="--c: 1; --r: 3">
+                    <span class="mp-b mp-sc" style="--j: 0">tails<span class="mp-pop">Price (1972)</span></span>
+                    <span class="mp-b mp-sc" style="--j: 1">static Love numbers $= 0$<span class="mp-pop">Binnington &amp; Poisson (0906.1366) · Damour &amp; Nagar (0906.0096)</span></span>
+                </div>
+            </div>
+            <div class="mp-col" data-step="1">
+                <div class="mp-t" style="--c: 2; --r: 1">
+                    <span class="mp-b mp-cp mp-half" style="--j: 0">eikonal QQNMs<span class="mp-pop">Fransen, Pereñiguez &amp; Redondo-Yuste (2509.03598) · Kehagias, Perrone &amp; Riotto (2503.09350)</span></span>
+                    <span class="mp-b mp-ex" style="--j: 1">colliding shocks: 16%<span class="mp-pop">D'Eath &amp; Payne (1992)</span></span>
+                </div>
+                <div class="mp-t" style="--c: 2; --r: 2">
+                    <span class="mp-b mp-cp" style="--j: 0">QQNMs<span class="mp-pop">Bucciotti, Kuntz, Trincherini+ (2309.08501) · Khera, Ma &amp; Yang (2410.14529) · Bourg, Bonga, Pound+ (2405.10270)</span></span>
+                    <span class="mp-b mp-cp mp-half" style="--j: 1">beyond vacuum GR<span class="mp-pop">Redondo-Yuste &amp; Pereñiguez (in prep.) · M. Cheung (in prep.)</span></span>
+                    <span class="mp-b mp-sc" style="--j: 2">second-order scattering<span class="mp-pop">Bucciotti+ (2609.20934)</span></span>
+                    <span class="mp-b mp-cp mp-open" style="--j: 3">near-extremality?</span>
+                </div>
+                <div class="mp-t" style="--c: 2; --r: 3">
+                    <span class="mp-b mp-sc" style="--j: 0">quadratic Love numbers $= 0$<span class="mp-pop">Riva+ (2312.05065) · Iteanu+ (2410.03542)</span></span>
+                    <span class="mp-b mp-sc" style="--j: 1">nonlinear tails<span class="mp-pop">Cardoso+ (2405.12290) · De Amicis+ (2412.06887)</span></span>
+                    <span class="mp-b mp-cp" style="--j: 2">memory<span class="mp-pop">Grant &amp; Mitman (2312.02295)</span></span>
+                    <span class="mp-b mp-sc mp-open" style="--j: 3">dynamical tides?</span>
+                </div>
+            </div>
+            <div class="mp-col" data-step="2">
+                <div class="mp-t mp-q" style="--c: 3; --r: 1">
+                    <span class="mp-b mp-ex mp-open" style="--j: 0">colliding shocks?</span>
+                </div>
+                <div class="mp-t" style="--c: 3; --r: 2">
+                    <span class="mp-b mp-cp mp-half" style="--j: 0">cubic QNMs<span class="mp-pop">Khera &amp; Yang (2610.20547)</span></span>
+                    <span class="mp-b mp-sc mp-open" style="--j: 1">scattering?</span>
+                    <span class="mp-b mp-cp mp-open" style="--j: 2">beyond vacuum GR?</span>
+                </div>
+                <div class="mp-t" style="--c: 3; --r: 3">
+                    <span class="mp-b mp-sc" style="--j: 0">cubic Love numbers $\neq 0$<span class="mp-pop">Bucciotti (2611.25059) · Zhang (2612.01349) · Parra-Martinez &amp; Podo (2612.04246)</span></span>
+                    <span class="mp-b mp-sc mp-open" style="--j: 1">dynamical tides?</span>
+                </div>
+            </div>
+            <div class="mp-resum" data-step="3"><span>resummations?</span><svg viewBox="0 0 200 40" aria-hidden="true"><path d="M4 30 C 60 6, 140 6, 192 26"/><path class="mp-head" d="M178 16 L194 27 L176 32"/></svg></div>
+            <div class="mp-col mp-col4" data-step="3">
+                <div class="mp-ch" style="--c: 4">all orders</div>
+                <div class="mp-t mp-q" style="--c: 4; --r: 1">
+                    <span class="mp-b mp-ex mp-open" style="--j: 0">$\gamma \to \infty$, $b \to b_c$?</span>
+                </div>
+                <div class="mp-t mp-nr" style="--c: 4; --r: 2"><b>NR</b><span>mergers, $\gamma \lesssim 5$</span></div>
+                <div class="mp-t" style="--c: 4; --r: 3">
+                    <span class="mp-b mp-sc" style="--j: 0">axisymmetric Love numbers $= 0$<span class="mp-pop">Poisson (2108.07328) · Kehagias &amp; Riotto (2410.11014)</span></span>
+                    <span class="mp-b mp-sc" style="--j: 1">selection rules<span class="mp-pop">Parra-Martinez &amp; Podo (2510.20694)</span></span>
+                </div>
+            </div>
+        </div>
+        <div class="mp-key">
+            <span class="mp-k mp-cp"><svg class="pg pg-coupling" viewBox="0 0 400 300" aria-hidden="true"></svg>mode coupling</span>
+            <span class="mp-k mp-sc"><svg class="pg pg-scatter" viewBox="0 0 400 300" aria-hidden="true"></svg>scattering</span>
+            <span class="mp-k mp-ex"><svg class="pg pg-extreme" viewBox="0 0 400 300" aria-hidden="true"></svg>extreme regimes</span>
+        </div>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
+    </section>
+
+</div>
+
+<div class="deck-tools">
+    <button class="deck-theme" aria-label="Switch between light and dark" title="Light / dark (T)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+    <button class="deck-full" aria-label="Full screen" title="Full screen (F)">
+        <svg class="fs-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+        <svg class="fs-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+    </button>
+</div>
+
+</div>
+</body>
+</html>

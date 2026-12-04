@@ -1,5 +1,4 @@
-/* The quadratic ratio, paper by paper (qhist.js). One colour per paper;
-   ours in the accent. */
+/* The quadratic ratio, paper by paper (qhist.js). One colour per paper. */
 
 #qhist .qh-plot { position: absolute; inset: 0; width: 1920px; height: 1080px; }
 
@@ -13,19 +12,20 @@
 .qh-curve { fill: none; stroke-width: 4; stroke-linecap: round; }
 .qh-band { fill-opacity: 0.18; stroke-width: 2; }
 
-.qh-d0 { --c: #7A6A55; }      /* Mitman+ 2022 */
-.qh-d1 { --c: #3A6EA5; }      /* Cheung+ 2022 */
-.qh-d2 { --c: #A04A7A; }     /* Redondo-Yuste+ 2023 */
+/* inkwell (jry-plots), one colour per paper; a light variant of each on the dark theme */
+.qh-d0 { --c: var(--muted); }  /* Mitman+ 2022: a band, no spin dependence */
+.qh-d1 { --c: #B2352B; }      /* Cheung+ 2022: brick */
+.qh-d2 { --c: #A04A7A; }      /* Redondo-Yuste+ 2023: mulberry */
+.qh-d3 { --c: #1E7B3C; }      /* Cheung+ 2023: forest */
+.qh-d4 { --c: #1F4E99; }      /* Zhu+ 2024: blue */
+.qh-d7 { --c: #1F4E99; }      /* Ma & Yang 2024 (not drawn) */
+.qh-d8 { --c: #C07A00; }      /* Bucciotti+ 2024: ochre, one large point */
+.qh-d9 { --c: var(--ink); }   /* Khera, Ma & Yang 2024: ink, the reference curve */
+:root[data-theme="dark"] .qh-d1 { --c: #E07A6E; }
 :root[data-theme="dark"] .qh-d2 { --c: #C49BD6; }
-.qh-d3 { --c: #3E8E7E; }      /* Cheung+ 2023 */
-.qh-d4 { --c: var(--star-mid); }  /* Zhu+ 2024 */
-.qh-d7 { --c: #8A5A9E; }      /* Ma & Yang 2024 */
-.qh-d8 { --c: var(--ink); }   /* Bucciotti+ 2024 */
-.qh-d9 { --c: #4F6D7A; }      /* Khera+ 2024: the storm sky, darkened */
-:root[data-theme="dark"] .qh-d9 { --c: #9BB4C0; }
-:root[data-theme="dark"] .qh-d1 { --c: #8CA3D0; }
-:root[data-theme="dark"] .qh-d3 { --c: #7FC4B0; }
-:root[data-theme="dark"] .qh-d7 { --c: #C3A2D6; }
+:root[data-theme="dark"] .qh-d3 { --c: #6FBF85; }
+:root[data-theme="dark"] .qh-d4, :root[data-theme="dark"] .qh-d7 { --c: #8CA3D0; }
+:root[data-theme="dark"] .qh-d8 { --c: #E8A25E; }
 
 .qh-key {
   position: absolute;

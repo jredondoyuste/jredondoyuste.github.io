@@ -113,7 +113,8 @@
         yt: o.y === false ? [] : [[-1, xy(-1), o.left ? '−1' : null], [0, xy(0), o.left ? '0' : null], [1, xy(1), o.left ? '1' : null]],
         minor: { x: [0.25, 0.75].map(sx), y: o.y === false ? [] : [-0.5, 0.5].map(xy) }
       });
-      if (o.label) el('text', { x: b.x0 + 14, y: b.y0 + 34, class: 'ka-lab' }, g).innerHTML = o.label;
+      // above the frame, or (o.inside) on the field itself, in a fixed dark ink: the colormap is the same in both themes
+      if (o.label) el('text', o.inside ? { x: b.x0 + 14, y: b.y0 + 34, class: 'ka-lab ka-onf' } : { x: b.x0, y: b.y0 - 24, class: 'ka-lab' }, g).innerHTML = o.label;
       if (o.bottom) {
         el('text', { x: (b.x0 + b.x1) / 2, y: b.y1 + 78, class: 'jf-lab' }, g).textContent = 'σ = r₊/r';
         el('text', { x: b.x0, y: b.y1 + 78, class: 'ka-end' }, g).textContent = '𝓘⁺';
@@ -136,7 +137,7 @@
           yt: [-1, 0, 1].map(function (v) { return [v, Yv(v), k ? null : (v < 0 ? '−1' : String(v))]; }),
           minor: { x: (k ? [-0.5, 0.5] : [0.25, 0.75]).map(X), y: [-0.5, 0.5].map(Yv) }
         });
-        el('text', { x: b.x0 + 14, y: b.y0 + 34, class: 'ka-lab' }, g0).textContent = p[1];
+        el('text', { x: b.x0, y: b.y0 - 16, class: 'ka-lab' }, g0).textContent = p[1];
         el('text', { x: (b.x0 + b.x1) / 2, y: b.y1 + 78, class: 'jf-lab' }, g0).textContent = k ? 'cos θ' : 'σ = r₊/r';
         if (!k) {
           el('text', { x: b.x0, y: b.y1 + 78, class: 'ka-end' }, g0).textContent = '𝓘⁺';
@@ -147,8 +148,8 @@
       G.rEnv = [el('path', { class: 'ka-env' }, g0), el('path', { class: 'ka-env' }, g0)];
       G.rRe = el('path', { class: 'ka-curve ka-cb' }, g0);
       G.a1 = el('path', { class: 'ka-curve ka-cb' }, g0); G.a2 = el('path', { class: 'ka-curve ka-cr' }, g0);
-      el('text', { x: ANG.x1 - 16, y: ANG.y0 + 34, class: 'ka-key ka-kb' }, g0).textContent = 'Re χ₁';
-      el('text', { x: ANG.x1 - 16, y: ANG.y0 + 64, class: 'ka-key ka-kr' }, g0).textContent = 'Re χ₂';
+      el('text', { x: ANG.x1 - 100, y: ANG.y0 - 16, class: 'ka-key ka-kb' }, g0).textContent = 'Re χ₁';
+      el('text', { x: ANG.x1, y: ANG.y0 - 16, class: 'ka-key ka-kr' }, g0).textContent = 'Re χ₂';
       // the root-finder in the complex omega plane (joint Newton on f, chi, omega, lambda)
       var PX = function (v) { return PL.x0 + (v - PRE[0]) / (PRE[1] - PRE[0]) * (PL.x1 - PL.x0); };
       var PY = function (v) { return PL.y1 - (v - PIM[0]) / (PIM[1] - PIM[0]) * (PL.y1 - PL.y0); };
@@ -186,7 +187,7 @@
         if (k) el('line', { x1: x0, x2: x0, y1: GAUGE.y0, y2: GAUGE.y1, class: 'ka-regl' }, G.s2);
         if (k) el('line', { x1: STRIP.x0 + r[0] * (STRIP.x1 - STRIP.x0), x2: STRIP.x0 + r[0] * (STRIP.x1 - STRIP.x0), y1: STRIP.y0, y2: STRIP.y1, class: 'ka-regl' }, G.s2);
       });
-      sframe(G.s2, GAUGE, { label: sub('h', 'nn'), bottom: false, left: true });
+      sframe(G.s2, GAUGE, { label: sub('h', 'nn'), bottom: false, left: true, inside: true });
       var sx = function (s) { return STRIP.x0 + s * (STRIP.x1 - STRIP.x0); }, syv = function (v) { return STRIP.y1 - v * (STRIP.y1 - STRIP.y0) / 1.1; };
       jframe(G.s2, {
         x0: STRIP.x0, x1: STRIP.x1, y0: STRIP.y0, y1: STRIP.y1, big: 10,
@@ -215,7 +216,7 @@
       // ---- stages 3-4: one big panel
       G.s34 = el('g', { class: 'ka-g' }, svg);
       sframe(G.s34, BIG, { label: null, bottom: true, left: true });
-      G.biglab = el('text', { x: BIG.x0 + 18, y: BIG.y0 + 40, class: 'ka-lab ka-halo' }, G.s34);
+      G.biglab = el('text', { x: BIG.x0 + 18, y: BIG.y0 + 40, class: 'ka-lab ka-onf' }, G.s34);
       G.biglab.innerHTML = sub('h', 'nn') + ' × ' + sub('h', 'nn') + ' at 2ω';
       G.grid = el('g', { class: 'ka-grid' }, svg);
       var edges = [0, 0.2, 0.6, 1], NP = 10;

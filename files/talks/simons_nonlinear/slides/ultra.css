@@ -9,6 +9,12 @@
 #ex-gamma[data-s="0"] .ur-k0, #ex-gamma:not([data-s]) .ur-k0, #ex-gamma[data-s="1"] .ur-k1, #ex-gamma[data-s="2"] .ur-k2 { opacity: 1; pointer-events: auto; }
 .ur-cap { position: absolute; left: 60px; top: 800px; width: 800px; text-align: center; font-size: 30px; opacity: 0; transition: opacity 0.5s;  pointer-events: none;}
 .ur-ck { position: absolute; left: 60px; top: 850px; width: 800px; text-align: center; font-size: 20px; opacity: 0; transition: opacity 0.5s;  pointer-events: none;}
+.ur-eq { position: absolute; opacity: 0; transition: opacity 0.5s; pointer-events: none; display: flex; flex-direction: column; }
+.ur-eq1 { left: 490px; top: 530px; width: 380px; font-size: 28px; gap: 30px; }
+.ur-eq2 { left: 60px; top: 615px; width: 800px; font-size: 28px; gap: 14px; align-items: center; }
+.ur-tx.ur-sm { font-size: 22px; }
+.ur-spec { fill: none; stroke: var(--ur-in); stroke-width: 3; }
+.ur-wq { stroke: var(--ur-in); stroke-width: 1.5; stroke-dasharray: 3 5; }
 .ur-cite { position: absolute; left: 900px; top: 905px; width: 940px; text-align: center; font-size: 20px; }
 .ur-hole { fill: var(--ink); }
 .ur-shock { stroke: var(--ur-in); stroke-linecap: round; fill: none; }
@@ -51,10 +57,16 @@
 .cr-q { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 5 6; }
 .cr-qt { font: italic 30px ETbb, Georgia, serif; fill: var(--ink); text-anchor: middle; }
 .cr-lab { font: italic 26px ETbb, Georgia, serif; fill: var(--muted); }
-.cr-read { position: absolute; left: 60px; top: 800px; width: 800px; text-align: center; font-size: 28px; font-variant-numeric: lining-nums tabular-nums; }
-.cr-n { margin-left: 40px; color: var(--ur-in); }
-.cr-law { position: absolute; left: 60px; top: 852px; width: 800px; text-align: center; font-size: 28px; }
-.cr-law .cite { font-size: 20px; }
+.cr-read { position: absolute; left: 600px; top: 230px; width: 300px; display: flex; flex-direction: column; gap: 10px; font-size: 28px; font-variant-numeric: lining-nums tabular-nums; }
+.cr-n { color: var(--ur-in); }
+.cr-law { position: absolute; left: 600px; top: 340px; width: 300px; font-size: 28px; }
+.cr-law .cite { display: block; margin-top: 6px; font-size: 20px; white-space: nowrap; }
+/* the multipole inset and its equations (perturbation theory around the light ring) */
+.cr-eq { position: absolute; left: 490px; top: 640px; width: 440px; font-size: 26px; display: flex; flex-direction: column; gap: 22px; white-space: nowrap; }
+.cr-eq .cite { font-size: 18px; margin-top: 4px; }
+.cr-photon { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.cr-mline { fill: none; stroke: var(--ur-in); stroke-width: 3.5; }
+.cr-mfill { fill: color-mix(in srgb, var(--ur-in) 18%, transparent); stroke: none; }
 .cr-c { position: absolute; left: 900px; width: 940px; text-align: center; font-size: 20px; opacity: 0; transition: opacity 0.6s; }
 .cr-c1 { top: 880px; } .cr-c2 { top: 910px; } .cr-c3 { top: 944px; }
 .cr-more { position: absolute; left: 60px; top: 930px; width: 800px; text-align: center; font-size: 28px; color: var(--accent); opacity: 0; transition: opacity 0.6s; }

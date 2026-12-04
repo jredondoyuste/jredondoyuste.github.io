@@ -7,9 +7,15 @@
 //   0  the collision as gamma grows: each hole flattens by 1/gamma along its
 //      motion and its field gathers into a plane shock (Aichelburg-Sexl);
 //   1  point particle: E << M falls into a hole; linear in E/M, extrapolated
-//      to equal masses: 13.3% (Cardoso & Lemos 2002);
-//   2  colliding shocks in a boosted frame, one strong, one weak, expanded in
-//      weak/strong: 25% at first order, 16.4% at second (D'Eath & Payne 1992).
+//      to equal masses: 13.3% (Cardoso & Lemos 2002). Below it, their spectrum
+//      draws in: per multipole flat at the ZFL, (dE_l/dw)_0 = 0.265, 0.075,
+//      0.032, 0.0166 E^2 for l = 2..5 (their Table 1), cut off at the
+//      fundamental QNM w_l (Schwarzschild: 0.3737, 0.5994, 0.8092, 1.0123);
+//      above it dE/dw ~ e^{-27 alpha w M} (their fit), drawn as a logistic
+//      step of that width: schematic past w_l;
+//   2  colliding shocks in a boosted frame, one strong (nu), one weak (lambda),
+//      expanded in lambda/nu: 25% at first order, 16.3% at second (D'Eath &
+//      Payne 1992; ansatz as in Herdeiro, Sampaio & Rebelo 1105.2298 Eqs 3, 20).
 // Right: NR throughout (Sperhake+ 2008 ZFL fit, E_inf = 0.14 +- 0.03, solid
 // where they have runs, gamma <= 2.93; East & Pretorius 2013 fluid stars,
 // 16 +- 2% at gamma 8-12); each press adds its number; press 2 also the
@@ -18,7 +24,13 @@
 // #ex-crit. Left: exact null geodesics of Schwarzschild (M = 1),
 //   u'' = 3 u^2 - u,  u = 1/r,  b_c = 3 sqrt 3,  b = b_c (1 +- delta),
 // for delta = 10^-1 ... 10^-7, alternately scattering and plunging; the orbit
-// count near the light ring grows like (1/2 pi) log(1/delta). Press 3: two
+// count near the light ring grows like (1/2 pi) log(1/delta). Below it, what
+// each orbit radiates (perturbation theory): a photon on the light ring,
+// Edot_l -> 0.0637 E^2/(M^2 l) (Barausse 2610.12082 Eq. 13; as much into the
+// hole), so sum_l diverges logarithmically; a massive particle at
+// r0 = 3M(1+eps), gamma^2 ~ 1/(9 eps), cuts off at l ~ gamma^2, drawn as
+// e^{-pi l/(6 gamma^2)} (the WKB c1 = pi/6 quoted in Barausse+ 2106.09721,
+// whose fit is c1 = 0.42), while gamma sweeps 2 -> 40. Press 3: two
 // particles on mirror orbits, with "?" where their radiation might focus.
 // Right: the head-on curve (b = 0) and, digitized from Zhu, Pretorius & Stone
 // 2604.26253 Fig. 5 (approximate), the merger threshold (b = b_c) and the
@@ -93,9 +105,9 @@
     el('line', { x1: P.X0, x2: XI + 40, y1: yf(0.293), y2: yf(0.293), class: 'ur-pen' }, g2);
     el('text', { x: P.X0 + 14, y: yf(0.293) - 14, class: 'ur-tx ur-mut' }, g2).textContent = 'Penrose bound';
     el('circle', { cx: XI + 14, cy: yf(0.25), r: 9, class: 'ur-mk ur-open' }, g2);
-    el('path', { d: 'M' + (XI + 14) + ' ' + (yf(0.25) + 12) + 'V' + (yf(0.164) - 16) + 'm-6 -8l6 8l6 -8', class: 'ur-arr' }, g2);
-    el('path', { d: 'M' + (XI + 14) + ' ' + (yf(0.164) - 12) + 'l12 12l-12 12l-12 -12Z', class: 'ur-mk ur-pt' }, g2);
-    el('text', { x: X1 - 14, y: yf(0.25) + 9, class: 'ur-tx ur-acc', 'text-anchor': 'end' }, g2).textContent = 'shocks: 25% → 16.4% (2nd order)';
+    el('path', { d: 'M' + (XI + 14) + ' ' + (yf(0.25) + 12) + 'V' + (yf(0.163) - 16) + 'm-6 -8l6 8l6 -8', class: 'ur-arr' }, g2);
+    el('path', { d: 'M' + (XI + 14) + ' ' + (yf(0.163) - 12) + 'l12 12l-12 12l-12 -12Z', class: 'ur-mk ur-pt' }, g2);
+    el('text', { x: X1 - 14, y: yf(0.25) + 9, class: 'ur-tx ur-acc', 'text-anchor': 'end' }, g2).textContent = 'shocks: 25% → 16.3% (2nd order)';
 
     // left pictures
     var CX = 460, CY = 480;
@@ -106,20 +118,54 @@
     var fin0 = el('circle', { cx: CX, cy: CY, r: 0, class: 'ur-hole' }, k0), sh0 = el('circle', { cx: CX, cy: CY, class: 'ur-shell' }, k0);
     var gl = el('text', { x: CX, y: 300, class: 'ur-gam', 'text-anchor': 'middle' }, k0);
     // 1: point particle into a hole
-    var BH1 = 540;
-    el('line', { x1: 80, y1: CY, x2: 840, y2: CY, class: 'ur-ax' }, k1);
-    el('circle', { cx: BH1, cy: CY, r: 80, class: 'ur-hole' }, k1);
+    var BH1 = 540, CY1 = 350, RH1 = 66;
+    el('line', { x1: 80, y1: CY1, x2: 840, y2: CY1, class: 'ur-ax' }, k1);
+    el('circle', { cx: BH1, cy: CY1, r: RH1, class: 'ur-hole' }, k1);
     var tr1 = el('line', { class: 'ur-shock', 'stroke-width': 4 }, k1), pp = el('circle', { r: 9, class: 'ur-mk ur-pt' }, k1);
-    var sh1 = el('circle', { cx: BH1, cy: CY, class: 'ur-shell' }, k1);
-    el('text', { x: BH1, y: CY + 130, class: 'ur-lab' }, k1).textContent = 'M';
+    var sh1 = el('circle', { cx: BH1, cy: CY1, class: 'ur-shell' }, k1);
+    el('text', { x: BH1 + RH1 + 30, y: CY1 + RH1 + 10, class: 'ur-lab' }, k1).textContent = 'M';
+    // the spectrum, per multipole (Cardoso & Lemos): flat at the ZFL up to the QNM frequency
+    var SB = { x0: 130, x1: 450, y0: 475, y1: 745 }, LY = [Math.log10(0.006), Math.log10(0.5)];
+    var sw = function (w) { return SB.x0 + (SB.x1 - SB.x0) * w / 1.4; };
+    var sv = function (v) { return SB.y1 - (SB.y1 - SB.y0) * (Math.log10(v) - LY[0]) / (LY[1] - LY[0]); };
+    el('path', { d: 'M' + SB.x0 + ' ' + SB.y0 + 'V' + SB.y1 + 'H' + SB.x1, class: 'ur-frame' }, k1);
+    [0, 0.5, 1].forEach(function (w) {
+      el('line', { x1: sw(w), x2: sw(w), y1: SB.y1, y2: SB.y1 - 9, class: 'ur-tk' }, k1);
+      el('text', { x: sw(w), y: SB.y1 + 30, class: 'ur-tx ur-sm', 'text-anchor': 'middle' }, k1).textContent = String(w);
+    });
+    [[0.01, '10⁻²'], [0.1, '10⁻¹']].forEach(function (q) {
+      el('line', { x1: SB.x0, x2: SB.x0 + 9, y1: sv(q[0]), y2: sv(q[0]), class: 'ur-tk' }, k1);
+      el('text', { x: SB.x0 - 10, y: sv(q[0]) + 8, class: 'ur-tx ur-sm', 'text-anchor': 'end' }, k1).textContent = q[1];
+    });
+    el('text', { x: SB.x1, y: SB.y1 + 30, class: 'ur-tx ur-it ur-sm', 'text-anchor': 'end' }, k1).textContent = 'Mω';
+    var dl = sub(el('text', { x: SB.x0 + 14, y: SB.y0 - 8, class: 'ur-tx ur-it ur-sm' }, k1), 'dE', 'ℓ');
+    el('tspan', { dy: -8 }, dl).textContent = ' / dω';
+    var CL = [[2, 0.265, 0.3737], [3, 0.075, 0.5994], [4, 0.032, 0.8092], [5, 0.0166, 1.0123]];
+    var spec = CL.map(function (c) {
+      var q = el('line', { x1: sw(c[2]), x2: sw(c[2]), y1: SB.y1, y2: sv(c[1]), class: 'ur-wq' }, k1);
+      var lab = el('text', { x: sw(c[2]) + 6, y: sv(c[1]) - 8, class: 'ur-tx ur-in ur-sm' }, k1); lab.textContent = 'ℓ = ' + c[0];
+      return { c: c, p: el('path', { class: 'ur-spec' }, k1), q: q, lab: lab };
+    });
+    function drawSpec(prog) {
+      spec.forEach(function (S, k) {
+        var pk = smooth(prog * 1.6 - 0.2 * k), wm = 1.4 * pk, d = '';
+        for (var w = 0; w <= wm + 1e-9; w += 0.01) {
+          var v = S.c[1] / (1 + Math.exp(27 * (w - S.c[2])));
+          if (v < 0.0062) break;
+          d += (d ? 'L' : 'M') + sw(w).toFixed(1) + ' ' + sv(v).toFixed(1);
+        }
+        S.p.setAttribute('d', d);
+        var o = smooth((wm - S.c[2]) / 0.15); S.q.style.opacity = 0.8 * o; S.lab.style.opacity = o;
+      });
+    }
     var el1 = el('text', { class: 'ur-lab' }, k1); el1.textContent = 'E';
     // 2: colliding shocks, boosted frame
-    var cur = el('rect', { y: 260, height: 440, class: 'ur-curved' }, k2);
-    var sS = el('line', { y1: 260, y2: 700, class: 'ur-shock', 'stroke-width': 12 }, k2);
-    var sW = el('line', { y1: 260, y2: 700, class: 'ur-shock', 'stroke-width': 3 }, k2);
-    var lS = el('text', { y: 245, class: 'ur-lab' }, k2); lS.textContent = 'strong';
-    var lW = el('text', { y: 245, class: 'ur-lab' }, k2); lW.textContent = 'weak';
-    var lC = el('text', { x: CX, y: 740, class: 'ur-lab ur-mut' }, k2); lC.textContent = 'curved region: perturbation theory';
+    var cur = el('rect', { y: 250, height: 290, class: 'ur-curved' }, k2);
+    var sS = el('line', { y1: 250, y2: 540, class: 'ur-shock', 'stroke-width': 12 }, k2);
+    var sW = el('line', { y1: 250, y2: 540, class: 'ur-shock', 'stroke-width': 3 }, k2);
+    var lS = el('text', { y: 236, class: 'ur-lab' }, k2); lS.textContent = 'ν';
+    var lW = el('text', { y: 236, class: 'ur-lab' }, k2); lW.textContent = 'λ';
+    var lC = el('text', { x: CX, y: 580, class: 'ur-lab ur-mut' }, k2); lC.textContent = 'h⁽¹⁾ + h⁽²⁾ + …';
 
     var raf = null, t0 = 0, step = 0;
     function frame(now) {
@@ -143,14 +189,15 @@
         sh0.style.opacity = after > 0 ? Math.max(0, 1 - after / 1.1).toFixed(2) : 0;
         gl.textContent = 'γ = ' + (tc < TA ? gam.toFixed(1) : '12');
       } else if (step === 1) {
-        var T1 = 3.6, t1 = t % T1, xp = 100 + 300 * t1, hit = BH1 - 80;
+        var T1 = 3.6, t1 = t % T1, xp = 100 + 300 * t1, hit = BH1 - RH1;
         var on = xp < hit;
-        pp.setAttribute('cx', Math.min(xp, hit)); pp.setAttribute('cy', CY); pp.style.opacity = on ? 1 : 0;
+        pp.setAttribute('cx', Math.min(xp, hit)); pp.setAttribute('cy', CY1); pp.style.opacity = on ? 1 : 0;
         tr1.setAttribute('x1', Math.max(80, Math.min(xp, hit) - 90)); tr1.setAttribute('x2', Math.min(xp, hit));
-        tr1.setAttribute('y1', CY); tr1.setAttribute('y2', CY); tr1.style.opacity = on ? 0.6 : 0;
-        el1.setAttribute('x', Math.min(xp, hit)); el1.setAttribute('y', CY - 24); el1.style.opacity = on ? 1 : 0;
+        tr1.setAttribute('y1', CY1); tr1.setAttribute('y2', CY1); tr1.style.opacity = on ? 0.6 : 0;
+        el1.setAttribute('x', Math.min(xp, hit)); el1.setAttribute('y', CY1 - 24); el1.style.opacity = on ? 1 : 0;
         var af = (xp - hit) / 300;
-        sh1.setAttribute('r', af > 0 && af < 0.9 ? (80 + 260 * af).toFixed(1) : 0);
+        sh1.setAttribute('r', af > 0 && af < 0.9 ? (RH1 + 150 * af).toFixed(1) : 0);
+        drawSpec(Math.max(0, (t - 1.3) / 2.2));     // once, after the first plunge
         sh1.style.opacity = af > 0 ? Math.max(0, 1 - af / 0.9).toFixed(2) : 0;
       } else {
         var T2 = 4.5, t2 = t % T2, xs = 140 + 220 * t2, xw = 780 - 220 * t2, cross = xs > xw;
@@ -227,7 +274,7 @@
     var slide = document.getElementById('ex-crit');
     if (!slide) return;
     var svg = slide.querySelector('.cr-svg'), rd = slide.querySelector('.cr-d'), rn = slide.querySelector('.cr-n');
-    var CX = 460, CY = 500, S = 36, BC = 3 * Math.sqrt(3), RMAX = 11.5;
+    var CX = 300, CY = 390, S = 22, BC = 3 * Math.sqrt(3), RMAX = 11.5;
     // a null geodesic from infinity: returns screen points and, per point, r and phi
     function geodesic(b) {
       var u = 0, du = 1 / b, ph = 0, h = 0.004, P = [];
@@ -254,13 +301,45 @@
     var lrl = el('text', { x: CX + 3 * S * 0.75 + 8, y: CY - 3 * S * 0.75 - 6, class: 'cr-lab' }, svg); lrl.textContent = 'light ring';
     var waves = el('g', {}, svg), path = el('path', { class: 'cr-path' }, svg), path2 = el('path', { class: 'cr-path' }, svg);
     var dot = el('circle', { r: 10, class: 'cr-p' }, svg), dot2 = el('circle', { r: 10, class: 'cr-p' }, svg);
-    var qs = [0, 1, 2].map(function () { var g = el('g', {}, svg); el('circle', { r: 34, class: 'cr-q' }, g); el('text', { y: 10, class: 'cr-qt' }, g).textContent = '?'; return g; });
+    var qs = [0, 1, 2].map(function () { var g = el('g', {}, svg); el('circle', { r: 24, class: 'cr-q' }, g); el('text', { y: 9, class: 'cr-qt' }, g).textContent = '?'; return g; });
     var ring = [];
     for (var k = 0; k < 40; k++) ring.push({ e: el('circle', { class: 'cr-gw' }, waves), on: false });
+    // what one orbit radiates, per multipole: a photon (1/l, no cut-off) and a massive particle (cut off at l ~ gamma^2)
+    var IB = { x0: 130, x1: 450, y0: 620, y1: 850 }, LX = [Math.log10(2), 3], LY = [-5, Math.log10(0.05)];
+    var ix = function (l) { return IB.x0 + (IB.x1 - IB.x0) * (Math.log10(l) - LX[0]) / (LX[1] - LX[0]); };
+    var iy = function (v) { return IB.y1 - (IB.y1 - IB.y0) * (Math.log10(v) - LY[0]) / (LY[1] - LY[0]); };
+    var gi = el('g', {}, svg);
+    el('path', { d: 'M' + IB.x0 + ' ' + IB.y0 + 'V' + IB.y1 + 'H' + IB.x1, class: 'ur-frame' }, gi);
+    [[10, '10'], [100, '100'], [1000, '1000']].forEach(function (q) {
+      el('line', { x1: ix(q[0]), x2: ix(q[0]), y1: IB.y1, y2: IB.y1 - 9, class: 'ur-tk' }, gi);
+      el('text', { x: ix(q[0]), y: IB.y1 + 30, class: 'ur-tx ur-sm', 'text-anchor': 'middle' }, gi).textContent = q[1];
+    });
+    el('text', { x: IB.x1 + 14, y: IB.y1 + 8, class: 'ur-tx ur-it ur-sm' }, gi).textContent = 'ℓ';
+    sub(el('text', { x: IB.x0 + 14, y: IB.y0 - 8, class: 'ur-tx ur-it ur-sm' }, gi), 'Ė', 'ℓ');
+    var KAP = 0.0637, ph = '';
+    for (var lg = LX[0]; lg <= LX[1] + 1e-9; lg += 0.02) { var l = Math.pow(10, lg); ph += (ph ? 'L' : 'M') + ix(l).toFixed(1) + ' ' + iy(KAP / l).toFixed(1); }
+    var mfill = el('path', { class: 'cr-mfill' }, gi), mline = el('path', { class: 'cr-mline' }, gi);
+    el('path', { d: ph, class: 'cr-photon' }, gi);
+    el('text', { x: ix(30), y: iy(KAP / 30) - 14, class: 'ur-tx ur-sm' }, gi).textContent = 'photon';
+    var gl = el('text', { x: IB.x1 - 4, y: IB.y0 + 10, class: 'ur-tx ur-in ur-sm', 'text-anchor': 'end' }, gi);
+    el('text', { x: ix(2.4), y: IB.y1 - 14, class: 'ur-tx ur-in ur-sm' }, gi).textContent = 'massive';
+    function drawMassive(t) {
+      var u = (t % 7) / 6, g = 2 * Math.pow(20, Math.min(1, u)), g2 = g * g, d = '', pts = [];
+      for (var lg = LX[0]; lg <= LX[1] + 1e-9; lg += 0.02) {
+        var l = Math.pow(10, lg), v = KAP / l * Math.exp(-Math.PI * l / (6 * g2));
+        if (v < 1e-5) break;
+        pts.push(ix(l).toFixed(1) + ' ' + iy(v).toFixed(1));
+      }
+      mline.setAttribute('d', 'M' + pts.join('L'));
+      mfill.setAttribute('d', 'M' + ix(2).toFixed(1) + ' ' + IB.y1 + 'L' + pts.join('L') + 'V' + IB.y1 + 'Z');
+      gl.textContent = 'γ = ' + g.toFixed(0);
+    }
     var V = 520, raf = null, t0 = 0, run = 0, tRun = 0, lastEmit = 0, two = false;
     function frame(now) {
       raf = requestAnimationFrame(frame);
-      var t = (now - t0) / 1000, R = RUNS[run], P = R.P, L = P[P.length - 1].s;
+      var t = (now - t0) / 1000, R = RUNS[run];
+      drawMassive(t);
+      var P = R.P, L = P[P.length - 1].s;
       var tl = t - tRun, s = Math.min(L, V * tl), i = 0;
       while (i < P.length - 1 && P[i + 1].s <= s) i++;
       var p = P[i], pts = [];
@@ -287,7 +366,7 @@
       }
       ring.forEach(function (w) {
         if (!w.on) return;
-        var age = t - w.t, rr = 320 * age, op = w.a * Math.max(0, 1 - age / 1.6);
+        var age = t - w.t, rr = 200 * age, op = w.a * Math.max(0, 1 - age / 1.6);
         if (op <= 0.01) { w.on = false; w.e.style.display = 'none'; return; }
         w.e.style.display = ''; w.e.setAttribute('cx', w.x); w.e.setAttribute('cy', w.y); w.e.setAttribute('r', rr.toFixed(1));
         w.e.style.opacity = (0.8 * op).toFixed(2);
@@ -296,7 +375,7 @@
       qs.forEach(function (g, k) {
         var on = two && s > 0.5 * L, a = 2 * Math.PI * k / 3 + 0.4 * t;
         g.style.display = on ? '' : 'none';
-        g.setAttribute('transform', 'translate(' + (CX + 70 * Math.cos(a)).toFixed(1) + ' ' + (CY + 70 * Math.sin(a)).toFixed(1) + ')');
+        g.setAttribute('transform', 'translate(' + (CX + 46 * Math.cos(a)).toFixed(1) + ' ' + (CY + 46 * Math.sin(a)).toFixed(1) + ')');
         g.style.opacity = (0.5 + 0.5 * Math.sin(3 * t + k)).toFixed(2);
       });
       if (tl > L / V + 1.6) { run = (run + 1) % RUNS.length; tRun = t; lastEmit = 0; }

@@ -37,6 +37,7 @@
 .ka-kb { fill: var(--jb); } .ka-kr { fill: var(--jr); }
 .ka-sm { font-size: 22px; }
 .ka-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+.ka-onf { fill: #1A1A1A; paint-order: stroke; stroke: rgba(255,255,255,0.75); stroke-width: 6px; }  /* on the colormap, either theme */
 .ka-reg { stroke: none; }
 .ka-reg0 { fill: var(--jb); opacity: 0.18; } .ka-reg1 { fill: var(--muted); opacity: 0.15; } .ka-reg2 { fill: var(--jr); opacity: 0.18; }
 .ka-regt { fill: var(--ink); font: italic 24px ETbb, Georgia, serif; text-anchor: middle; }

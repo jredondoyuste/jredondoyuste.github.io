@@ -15,8 +15,8 @@
     <link rel="stylesheet" href="slides/outlook.css?v=202612032000">
     <link rel="stylesheet" href="slides/plan.css?v=202612030900">
     <link rel="stylesheet" href="slides/nlwave.css?v=202612011510">
-    <link rel="stylesheet" href="slides/qhist.css?v=202612011500">
-    <link rel="stylesheet" href="slides/knalgo.css?v=202612041300">
+    <link rel="stylesheet" href="slides/qhist.css?v=202612041700">
+    <link rel="stylesheet" href="slides/knalgo.css?v=202612041700">
     <link rel="stylesheet" href="slides/beyond.css?v=202612032210">
     <link rel="stylesheet" href="slides/orders.css?v=202612020200">
     <link rel="stylesheet" href="slides/open.css?v=202612030100">
@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="slides/scopen.css?v=202612030100">
     <link rel="stylesheet" href="slides/scatter.css?v=202612021900">
     <link rel="stylesheet" href="slides/extreme.css?v=202612030210">
-    <link rel="stylesheet" href="slides/ultra.css?v=202612041630">
+    <link rel="stylesheet" href="slides/ultra.css?v=202612041840">
     <link rel="stylesheet" href="slides/outline.css?v=202612010500">
     <script src="/js/theme.js"></script>
     <script>
@@ -46,7 +46,7 @@
     <script src="slides/plan.js?v=202612031500" defer></script>
     <script src="slides/nlwave.js?v=202612011500" defer></script>
     <script src="slides/qhist.js?v=202612011300" defer></script>
-    <script src="slides/knalgo.js?v=202612041530" defer></script>
+    <script src="slides/knalgo.js?v=202612041710" defer></script>
     <script src="slides/beyond.js?v=202612032210" defer></script>
     <script src="slides/orders.js?v=202612020200" defer></script>
     <script src="slides/open.js?v=202612030020" defer></script>
@@ -54,7 +54,7 @@
     <script src="slides/scopen.js?v=202612022210" defer></script>
     <script src="slides/scatter.js?v=202612021800" defer></script>
     <script src="slides/extreme.js?v=202612030200" defer></script>
-    <script src="slides/ultra.js?v=202612031400" defer></script>
+    <script src="slides/ultra.js?v=202612041840" defer></script>
     <script src="slides/graviton.js?v=202612010303" defer></script>
 </head>
 
@@ -207,7 +207,8 @@
     <!-- moves: slides/knalgo.js (ported from bhs_future, text removed). The
          Kerr-Newman pipeline, one stage per press, on one QNM (a = 0.557,
          Q = 0.502, gravity-led 220): root-finder; → metric reconstruction by
-         transport equations (regular at H+, outward to scri); → gauge-fixing; → the second-order 2D problem and R.
+         transport equations (regular at H+, outward to scri); → gauge-fixing; → the second-order 2D problem (two coupled master
+         equations, Weller+, for the spin-2 and spin-1 scalars) and R.
          Right: the equation solved at each stage. -->
     <section class="slide" id="kn-algo">
         <h1 class="title">Second order around Kerr–Newman</h1>
@@ -218,7 +219,7 @@
             <li class="ka-e0">$\mathcal{O}_{\omega,\lambda}\big[f(\sigma)\,\chi(\theta)\big] = 0$</li>
             <li class="ka-e1">$n^a\nabla_a\big(h^{(1)}, A^{(1)}\big) = \mathcal{F}\big[\Psi_0, \Psi_1\big]$</li>
             <li class="ka-e2">$h^{(1)} \to h^{(1)} + \mathcal{L}_{f\xi}\, g$</li>
-            <li class="ka-e3">$\mathcal{T}\big[h^{(2)}\big] = \mathcal{S}\big[h^{(1)}, A^{(1)}\big]$</li>
+            <li class="ka-e3">$\mathcal{O}\begin{pmatrix}\varphi^{(2)}_{+2} \\ \varphi^{(2)}_{+1}\end{pmatrix} = \mathcal{S}\big[h^{(1)}, A^{(1)}\big]$</li>
         </ol>
         <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
     </section>
@@ -494,7 +495,9 @@
          its motion and its field gathers into a plane shock (Aichelburg-Sexl);
          (1) point particle: E << M falls into a hole, linear in E/M, then
          extrapolated to equal masses; (2) colliding shocks in a boosted frame,
-         one strong, one weak, expanded in weak/strong (D'Eath & Payne).
+         one strong (nu), one weak (lambda), expanded in lambda/nu (D'Eath &
+         Payne). Under each picture, the equations: the ZFL, its QNM cut-off
+         and the total (Cardoso & Lemos); the shock and the perturbative ansatz.
          Right: fraction of the energy radiated against gamma; each press adds
          that calculation's number. NR: Sperhake+ 2008 ZFL fit (solid where they
          have runs, gamma <= 2.93) and East & Pretorius 2013 fluid stars.
@@ -505,10 +508,18 @@
         <svg class="ur-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
         <div class="ur-cap ur-k0">$\gamma \to \infty$: each object becomes a plane shock wave</div>
         <div class="ur-cap ur-k1">point particle: linear in $E/M$, then extrapolate to $E \sim M$</div>
-        <div class="ur-cap ur-k2">colliding shocks: expand in weak/strong</div>
+        <div class="ur-cap ur-k2">colliding shocks: expand in $\lambda/\nu$</div>
         <span class="cite ur-ck ur-k0">Aichelburg &amp; Sexl (1971)</span>
         <span class="cite ur-ck ur-k1">Smarr (1977) · Cardoso &amp; Lemos (gr-qc/0202019)</span>
-        <span class="cite ur-ck ur-k2">D'Eath &amp; Payne (1992)</span>
+        <span class="cite ur-ck ur-k2">D'Eath &amp; Payne (1992) · as in Herdeiro, Sampaio &amp; Rebelo (1105.2298)</span>
+        <div class="ur-eq ur-eq1 ur-k1">
+            <div>$\displaystyle \frac{dE_\ell}{d\omega}\Big|_{\omega \to 0} \propto \frac{E^2}{\ell^3}, \quad \omega \lesssim \omega_\ell$</div>
+            <div>$\displaystyle \Delta E \propto \frac{E^2}{M}$</div>
+        </div>
+        <div class="ur-eq ur-eq2 ur-k2">
+            <div>$ds^2 = ds^2_{\rm flat} - 8E\ln\rho\;\delta(u)\,du^2$</div>
+            <div>$\displaystyle g_{\mu\nu} = \nu^2\Big[\eta_{\mu\nu} + \sum_{i \ge 1}\Big(\frac{\lambda}{\nu}\Big)^{i} h^{(i)}_{\mu\nu}\Big]$</div>
+        </div>
         <span class="cite ur-cite">NR: Sperhake+ (0806.1738) · East &amp; Pretorius (1210.0443)</span>
         <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span></div>
     </section>
@@ -517,6 +528,8 @@
          Schwarzschild hole (exact null geodesics), b = b_c(1 +- 10^-n): it whirls
          around the light ring N ~ (1/2 pi) log(1/delta) times. Press 3: two
          particles on mirror orbits, "?" where their radiation might focus.
+         Below: what each orbit radiates, per multipole (photon 1/l; a massive
+         particle near the light ring cuts off at l ~ gamma^2; Barausse+).
          Right: the head-on plot extended, colour by impact parameter. Head-on
          (b = 0, Sperhake+ fit); merger threshold (b = b_c) and maximum radiation
          (b ~ 1.1 b_c), digitized from Zhu, Pretorius & Stone 2604.26253 Fig. 5
@@ -527,7 +540,12 @@
         <h1 class="title">Critical impact parameter, $b \to b_c$</h1>
         <svg class="cr-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
         <div class="cr-read"><span class="cr-d"></span><span class="cr-n"></span></div>
-        <div class="cr-law">$N \simeq \frac{1}{2\pi}\log\frac{1}{\delta}$ orbits &nbsp;<span class="cite">Pretorius &amp; Khurana (gr-qc/0702084)</span></div>
+        <div class="cr-law">$N \simeq \dfrac{1}{2\pi}\log\dfrac{1}{\delta}$ <span class="cite">Pretorius &amp; Khurana (gr-qc/0702084)</span></div>
+        <div class="cr-eq">
+            <div>$\displaystyle \dot E_\ell \propto \frac{E^2}{M^2}\,\frac{e^{-\ell/\ell_{\max}}}{\ell}, \quad \ell_{\max} \sim \gamma^2$</div>
+            <div>$\displaystyle \dot E \sim \frac{E^2}{M^2}\log\gamma$</div>
+            <span class="cite">Barausse+ (2106.09721) · Barausse (2610.12082)</span>
+        </div>
         <span class="cite cr-c cr-c1">Sperhake+ (0806.1738, 0907.1252, 1211.6114) · Healy+ (2410.20239) · Zhu, Pretorius &amp; Stone (2604.26253)</span>
         <span class="cite cr-c cr-c2">all kinetic energy at $b_c$? Pretorius &amp; Khurana · Gundlach+ (1207.5167) · Page (2212.03890)</span>
         <span class="cite cr-c cr-c3">Page (2209.15014)</span>

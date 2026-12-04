@@ -6,9 +6,9 @@
 
 /* left: the pictures (one per press) */
 .ur-k { opacity: 0; transition: opacity 0.5s; }
-#ex-gamma[data-s="0"] .ur-k0, #ex-gamma:not([data-s]) .ur-k0, #ex-gamma[data-s="1"] .ur-k1, #ex-gamma[data-s="2"] .ur-k2 { opacity: 1; }
-.ur-cap { position: absolute; left: 60px; top: 800px; width: 800px; text-align: center; font-size: 30px; opacity: 0; transition: opacity 0.5s; }
-.ur-ck { position: absolute; left: 60px; top: 850px; width: 800px; text-align: center; font-size: 20px; opacity: 0; transition: opacity 0.5s; }
+#ex-gamma[data-s="0"] .ur-k0, #ex-gamma:not([data-s]) .ur-k0, #ex-gamma[data-s="1"] .ur-k1, #ex-gamma[data-s="2"] .ur-k2 { opacity: 1; pointer-events: auto; }
+.ur-cap { position: absolute; left: 60px; top: 800px; width: 800px; text-align: center; font-size: 30px; opacity: 0; transition: opacity 0.5s;  pointer-events: none;}
+.ur-ck { position: absolute; left: 60px; top: 850px; width: 800px; text-align: center; font-size: 20px; opacity: 0; transition: opacity 0.5s;  pointer-events: none;}
 .ur-cite { position: absolute; left: 900px; top: 905px; width: 940px; text-align: center; font-size: 20px; }
 .ur-hole { fill: var(--ink); }
 .ur-shock { stroke: var(--ur-in); stroke-linecap: round; fill: none; }
@@ -56,11 +56,10 @@
 .cr-law { position: absolute; left: 60px; top: 852px; width: 800px; text-align: center; font-size: 28px; }
 .cr-law .cite { font-size: 20px; }
 .cr-c { position: absolute; left: 900px; width: 940px; text-align: center; font-size: 20px; opacity: 0; transition: opacity 0.6s; }
-.cr-c1 { top: 880px; } .cr-c2 { top: 910px; }
+.cr-c1 { top: 880px; } .cr-c2 { top: 910px; } .cr-c3 { top: 944px; }
 .cr-more { position: absolute; left: 60px; top: 930px; width: 800px; text-align: center; font-size: 28px; color: var(--accent); opacity: 0; transition: opacity 0.6s; }
-.cr-more .cite { font-size: 20px; color: var(--muted); }
 .cr-g { opacity: 0; transition: opacity 0.6s; }
-#ex-crit.cr-on1 .cr-g1, #ex-crit.cr-on1 .cr-c1, #ex-crit.cr-on2 .cr-g2, #ex-crit.cr-on2 .cr-c2, #ex-crit.cr-on3 .cr-more { opacity: 1; }
+#ex-crit.cr-on1 .cr-g1, #ex-crit.cr-on1 .cr-c1, #ex-crit.cr-on2 .cr-g2, #ex-crit.cr-on2 .cr-c2, #ex-crit.cr-on3 .cr-more, #ex-crit.cr-on3 .cr-c3 { opacity: 1; }
 .cr-zt { fill: var(--ur-c); } .cr-zm { fill: var(--ur-m); }
 .cr-ze { stroke-width: 2.5; fill: none; }
 .cr-ze.cr-zt { stroke: var(--ur-c); fill: none; } .cr-ze.cr-zm { stroke: var(--ur-m); fill: none; }

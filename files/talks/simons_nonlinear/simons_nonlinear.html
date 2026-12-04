@@ -9,13 +9,14 @@
     <link rel="preload" href="/files/fonts/ETbb-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-    <link rel="stylesheet" href="deck.css?v=202612020500">
+    <link rel="stylesheet" href="deck.css?v=202612041200">
     <link rel="stylesheet" href="slides/title.css?v=202612020400">
     <link rel="stylesheet" href="slides/graviton.css?v=202612010100">
     <link rel="stylesheet" href="slides/outlook.css?v=202612032000">
     <link rel="stylesheet" href="slides/plan.css?v=202612030900">
     <link rel="stylesheet" href="slides/nlwave.css?v=202612011510">
     <link rel="stylesheet" href="slides/qhist.css?v=202612011500">
+    <link rel="stylesheet" href="slides/knalgo.css?v=202612041300">
     <link rel="stylesheet" href="slides/beyond.css?v=202612032210">
     <link rel="stylesheet" href="slides/orders.css?v=202612020200">
     <link rel="stylesheet" href="slides/open.css?v=202612030100">
@@ -39,12 +40,13 @@
     <script src="/js/starfield.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
-    <script src="deck.js?v=202612020500" defer></script>
+    <script src="deck.js?v=202612041200" defer></script>
     <script src="slides/title.js?v=202612010100" defer></script>
-    <script src="slides/timelines.js?v=202612021930" defer></script>
+    <script src="slides/timelines.js?v=202612041410" defer></script>
     <script src="slides/plan.js?v=202612031500" defer></script>
     <script src="slides/nlwave.js?v=202612011500" defer></script>
     <script src="slides/qhist.js?v=202612011300" defer></script>
+    <script src="slides/knalgo.js?v=202612041530" defer></script>
     <script src="slides/beyond.js?v=202612032210" defer></script>
     <script src="slides/orders.js?v=202612020200" defer></script>
     <script src="slides/open.js?v=202612030020" defer></script>
@@ -94,8 +96,8 @@
             </div>
         </div>
         <figure class="print title-art">
-            <img src="figures/painting.jpg" alt="Leonardo da Vinci, A Deluge (c.1517–18): a storm of water and cloud curling into vortices over a drowned town">
-            <span class="cite"><a href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912378,_A_deluge_c.1517-18.jpg" target="_blank">Leonardo da Vinci, A Deluge, c.1517–18</a> &nbsp;·&nbsp; Royal Collection, RCIN 912378</span>
+            <img src="figures/upson-event-horizon.jpg" alt="Kaari Upson, Event Horizon (2017): two mirrored figures in a field, the words EVENT HORIZON and FRAME DRAGGING lettered across it">
+            <span class="cite"><a href="https://thecreativeindependent.com/people/kaari-upson-on-maintaining-a-sense-of-urgency/" target="_blank">Kaari Upson, Event Horizon, 2017</a> &nbsp;·&nbsp; graphite, ink and gesso on paper</span>
         </figure>
     </section>
 
@@ -199,7 +201,26 @@
             <div data-step="6"><i class="qh-d8"></i>Bucciotti+ 2024 <span class="arx">2405.06012</span></div>
             <div data-step="7"><i class="qh-d9"></i>Khera, Ma &amp; Yang 2024 <span class="arx">2410.14529</span></div>
         </div>
-        <span class="cite qh-cite">compiled as in Berti, Cardoso, Carullo+ (2505.23895)</span>
+        <span class="cite qh-cite">from Berti, Cardoso, Carullo+ (2505.23895)</span>
+    </section>
+
+    <!-- moves: slides/knalgo.js (ported from bhs_future, text removed). The
+         Kerr-Newman pipeline, one stage per press, on one QNM (a = 0.557,
+         Q = 0.502, gravity-led 220): root-finder; → metric reconstruction by
+         transport equations (regular at H+, outward to scri); → gauge-fixing; → the second-order 2D problem and R.
+         Right: the equation solved at each stage. -->
+    <section class="slide" id="kn-algo">
+        <h1 class="title">Second order around Kerr–Newman</h1>
+        <canvas class="ka-cv"></canvas>
+        <svg class="ka-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+        <div class="ka-num"><span>$(a,Q)/M = (0.557,0.502)$</span><span>$M\omega = 0.5167 - 0.0828\,i$</span><span>$\lambda = -3.194 - 0.064\,i$</span></div>
+        <ol class="ka-eqs">
+            <li class="ka-e0">$\mathcal{O}_{\omega,\lambda}\big[f(\sigma)\,\chi(\theta)\big] = 0$</li>
+            <li class="ka-e1">$n^a\nabla_a\big(h^{(1)}, A^{(1)}\big) = \mathcal{F}\big[\Psi_0, \Psi_1\big]$</li>
+            <li class="ka-e2">$h^{(1)} \to h^{(1)} + \mathcal{L}_{f\xi}\, g$</li>
+            <li class="ka-e3">$\mathcal{T}\big[h^{(2)}\big] = \mathcal{S}\big[h^{(1)}, A^{(1)}\big]$</li>
+        </ol>
+        <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
     </section>
 
     <!-- moves: slides/beyond.js. |R| against a/M: Kerr (KMY); → the charge
@@ -213,7 +234,7 @@
             <div class="bv-p bv-p0"><svg class="bv-key" viewBox="0 0 46 20"><circle cx="23" cy="10" r="7"/></svg>Kerr
                 <span class="bv-k">Khera, Ma &amp; Yang (2410.14529)</span></div>
             <div class="bv-p bv-p1"><svg class="bv-key" viewBox="0 0 46 20"><line x1="4" x2="42" y1="10" y2="10"/></svg><span class="bv-kn">Kerr–Newman</span> <span class="bv-qrow bv-kn"><i>Q</i>/<i>M</i> = <span class="bv-q">0.00</span></span>
-                <span class="bv-k">JRY + D. Pereñiguez (in prep.)</span></div>
+                <span class="bv-k">JRY &amp; D. Pereñiguez (in prep.)</span></div>
             <div class="bv-p bv-p2"><svg class="bv-key bv-sgb" viewBox="0 0 46 20"><line x1="4" x2="42" y1="10" y2="10" style="stroke: var(--bv-sgb)"/></svg><span class="bv-sgb">sGB</span> <span class="bv-qrow bv-sgb">$\zeta$ = <span class="bv-z">0.000</span></span>
                 <span class="bv-k">M. Cheung (in prep.)</span></div>
             <div class="bv-p bv-p3"><svg class="bv-key" viewBox="0 0 46 20"><line x1="4" x2="42" y1="10" y2="10" style="stroke: var(--bv-dcs)"/></svg><span class="bv-dcs">dCS</span> <span class="bv-qrow bv-dcs">$\zeta$ = <span class="bv-z">0.000</span></span>
@@ -232,12 +253,12 @@
             <div class="or-eq">$A^{(n)} = \mathcal{R}^{(n)}\,\big(A_{220}\big)^n$</div>
             <div class="or-c or-c2"><div class="or-h">2nd order</div></div>
             <div class="or-c or-c3"><div class="or-h">3rd order, Kerr <span class="or-r">Khera &amp; Yang (2610.20547)</span></div>
-                <div class="or-aside">large $D$, analytic: Emparan, Green-Salinas, Pereñiguez &amp; JRY (2606.23804)</div></div>
+                <div class="or-aside">large $D$: Emparan, Green-Salinas, Pereñiguez &amp; JRY (2606.23804)</div></div>
             <figure class="print or-fig">
                 <img src="figures/ky-overtone-amplitudes.png" alt="Fitted amplitudes of the 221 and 222 overtones against fit start time, with and without the cubic tones: including them shifts the fitted overtone amplitudes">
-                <span class="cite">overtone amplitudes shift once cubic tones are fitted · Khera &amp; Yang (2610.20547)</span>
+                <span class="cite">Khera &amp; Yang (2610.20547)</span>
             </figure>
-            <div class="or-c or-c4"><div class="or-h">Any order <span class="or-r"><a class="arx-link" href="https://arxiv.org/abs/2610.27048" target="_blank">Chen &amp; Xie</a></span></div></div>
+            <div class="or-c or-c4"><div class="or-h">All orders <span class="or-r"><a class="arx-link" href="https://arxiv.org/abs/2610.27048" target="_blank">Chen &amp; Xie</a></span></div></div>
         </div>
         <div class="ld-steps"><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4"></span></div>
     </section>
@@ -264,7 +285,7 @@
                 <div class="oq-eq oq-e1">$\omega_{\ell m n} \simeq m\,\Omega_c - i\big(n + \tfrac12\big)\lambda$</div>
                 <div class="oq-eq oq-e2">$\omega' \simeq (m_1 + m_2)\,\Omega_c - i\,\lambda, \qquad$<span class="oq-R">$\mathcal{R} = \,?$</span></div>
             </div>
-            <span class="cite oq-cite">Perrone+ (2308.15886) · Kehagias, Perrone &amp; Riotto (2503.09350, 2507.01919) · Fransen, Pereñiguez &amp; JRY (2509.03598)</span>
+            <span class="cite oq-cite">Kehagias, Perrone &amp; Riotto (2503.09350, 2507.01919) · Fransen, Pereñiguez &amp; JRY (2509.03598)</span>
         </div>
 
         <div class="oq-x oq-x2">
@@ -328,17 +349,17 @@
             </div>
             <figure class="print sv-f sv-f1">
                 <img src="figures/hist-abrahams.png?v=2" alt="The l = 2 and l = 4 waveforms for a strong Brill wave (solid) and a weak one (dashed): the strong one rings at a longer wavelength">
-                <figcaption>strong (solid) vs weak (dashed) wave: the hole grows, the ringing slows</figcaption>
+                <!-- <figcaption>strong (solid) vs weak (dashed) wave: the hole grows, the ringing slows</figcaption> -->
                 <span class="cite"><a href="https://doi.org/10.1103/PhysRevD.45.3544" target="_blank">Abrahams, Bernstein, Hobill, Seidel &amp; Smarr, PRD 45, 3544 (1992)</a></span>
             </figure>
             <figure class="print sv-f sv-f2">
                 <img src="figures/hist-zlochower.png" alt="Fourier transforms of the l = 2, 4, 6 responses of a Schwarzschild hole to an ingoing l = 2 pulse: peaks at multiples of the l = 2 frequency">
-                <figcaption>harmonics: $\ell = 4$ at $2\omega$, $\ell = 6$ at $3\omega$</figcaption>
+                <!-- <figcaption>harmonics: $\ell = 4$ at $2\omega$, $\ell = 6$ at $3\omega$</figcaption> -->
                 <span class="cite">Zlochower, Gómez, Husa, Lehner &amp; Winicour (gr-qc/0306098)</span>
             </figure>
             <figure class="print sv-f sv-f3">
                 <img src="figures/hist-ma-lehner.png" alt="A hole stirred by an l = 2 wave at omega = 0.5: envelopes at 3 omega, 2 omega, omega, and a spectrogram showing emergent excitations cascading to lower frequency">
-                <figcaption>emergent turbulence: an inverse cascade</figcaption>
+                <!-- <figcaption>emergent turbulence: an inverse cascade</figcaption> -->
                 <span class="cite">Ma, Lehner, Yang, Kidder, Pfeiffer &amp; Scheel (2508.13294)</span>
             </figure>
         </div>
@@ -383,7 +404,7 @@
     <section class="slide" id="sc-open">
         <h1 class="title">Open questions</h1>
         <ol class="so-list">
-            <li class="so-q so-q1">Graybody model</li>
+            <li class="so-q so-q1">Greybody model</li>
             <li class="so-q so-q2">Kerr</li>
             <li class="so-q so-q3">Nonlinear dynamical Love numbers</li>
             <li class="so-q so-q4">Third order</li>
@@ -400,7 +421,7 @@
         <div class="so-x so-x2">
             <figure class="print so-fig so-fig2"><img src="figures/oq-keeble.png" alt="Quadratic in-mode coupling |Q| against parent frequency for a = 0, 0.5, 0.95, 0.99: numerical relativity markers on top of semi-analytic second-order Teukolsky curves"></figure>
             <div class="so-note so-k1">NR (markers) vs semi-analytic (lines)</div>
-            <div class="so-note so-k2">next: mixing into the superradiant band, $\;0 < \omega_1 - \omega_2 < (m_1 - m_2)\,\Omega_H$?</div>
+            <div class="so-note so-k2">Can nonlinearities feed superradiance?</div>
             <span class="cite so-cite">Keeble, Zhu, Kidder, Pfeiffer &amp; Scheel (2609.25522)</span>
         </div>
 
@@ -416,7 +437,7 @@
         <div class="so-x so-x4">
             <svg class="so-svg4" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
             <div class="so-eq so-eq4">The $\omega + \omega - \omega$ mode diverges as $\log \omega L$.</div>
-            <span class="cite so-cite">JRY &amp; Aurrekoetxea (2607.27343)</span>
+            <span class="cite so-cite">See e.g. JRY &amp; Aurrekoetxea (2607.27343)</span>
         </div>
 
         <div class="so-x so-x5">
@@ -455,7 +476,7 @@
             <span class="cite">Iliesiu &amp; Turiaci (2003.02860) · Kapec+ (2310.00848)</span>
         </div>
         <div class="ex-col ex-c2">
-            <div class="ex-h">Formed in collapse</div>
+            <div class="ex-h">Dynamical</div>
             <div class="ex-line">finite throat: classical?</div>
             <span class="cite">Kehle &amp; Unger (2211.15742)</span>
         </div>
@@ -482,7 +503,7 @@
     <section class="slide" id="ex-gamma">
         <h1 class="title">Head-on collisions, $\gamma \to \infty$</h1>
         <svg class="ur-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
-        <div class="ur-cap ur-k0">$\gamma \to \infty$: each hole becomes a plane shock wave</div>
+        <div class="ur-cap ur-k0">$\gamma \to \infty$: each object becomes a plane shock wave</div>
         <div class="ur-cap ur-k1">point particle: linear in $E/M$, then extrapolate to $E \sim M$</div>
         <div class="ur-cap ur-k2">colliding shocks: expand in weak/strong</div>
         <span class="cite ur-ck ur-k0">Aichelburg &amp; Sexl (1971)</span>

@@ -131,8 +131,19 @@
     var blank = document.createElement('div');
     blank.className = 'deck-blank';
 
+    // the local time, HH:MM, bottom left: to keep an eye on the talk's length
+    var clock = document.createElement('div');
+    clock.className = 'deck-clock';
+    function tickClock() {
+      var d = new Date();
+      clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    tickClock();
+    setInterval(tickClock, 5000);
+
     deck.appendChild(bar);
     deck.appendChild(count);
+    deck.appendChild(clock);
     deck.appendChild(blank);
 
     // the bead nearest the pointer — measured on screen, so it works at any scale
